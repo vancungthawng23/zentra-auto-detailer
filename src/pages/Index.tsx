@@ -63,7 +63,7 @@ const Index = () => {
               <Button asChild size="lg" className="text-base px-8">
                 <Link to="/book">Book Now</Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="text-base px-8 border-background/30 text-background hover:bg-background/10 hover:text-background">
+              <Button asChild variant="outline" size="lg" className="text-base px-8 bg-transparent border-background/30 text-background hover:bg-background/10 hover:text-background">
                 <Link to="/services">View Services <ChevronRight className="ml-1 h-4 w-4" /></Link>
               </Button>
             </div>
