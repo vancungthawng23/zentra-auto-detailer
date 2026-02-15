@@ -1,13 +1,156 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { MapPin, Clock, Car, Shield, Sparkles, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
+import heroImage from "@/assets/hero-detailing.jpg";
+import interiorImage from "@/assets/interior-detail.jpg";
+import exteriorImage from "@/assets/exterior-detail.jpg";
+import premiumImage from "@/assets/premium-detail.jpg";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
+
+const services = [
+  {
+    title: "Interior Detail",
+    description: "Deep clean seats, carpets, dashboard, door panels & more. Stain removal, conditioning, and air freshening.",
+    image: interiorImage,
+    time: "1.5 – 2 hrs",
+  },
+  {
+    title: "Exterior Detail",
+    description: "Hand wash, clay bar, polish, wax/sealant. Tire & wheel cleaning, trim restoration, glass treatment.",
+    image: exteriorImage,
+    time: "1.5 – 2 hrs",
+  },
+  {
+    title: "Premium Detail",
+    description: "Complete interior + exterior package. Paint correction, ceramic coating prep, engine bay detail, and more.",
+    image: premiumImage,
+    time: "2.5 – 3 hrs",
+  },
+];
+
+const trustPoints = [
+  { icon: Car, title: "Mobile Service", desc: "We come to your home or office" },
+  { icon: MapPin, title: "Indianapolis Area", desc: "Serving Indy & surrounding areas" },
+  { icon: Clock, title: "1.5 – 3 Hours", desc: "Professional results, on your schedule" },
+  { icon: Shield, title: "Quality Guaranteed", desc: "100% satisfaction on every detail" },
+];
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={heroImage} alt="Professional auto detailing" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 to-foreground/40" />
+        </div>
+        <div className="container relative z-10 py-24 md:py-36">
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="max-w-xl">
+            <p className="text-primary font-semibold tracking-wide uppercase text-sm mb-4">Professional Auto Detailing</p>
+            <h1 className="text-4xl md:text-6xl font-display font-bold text-background leading-tight mb-6">
+              More Than A Transformation
+            </h1>
+            <p className="text-background/80 text-lg mb-8 max-w-md">
+              Premium mobile detailing in Indianapolis. We bring showroom-quality results to your doorstep.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button asChild size="lg" className="text-base px-8">
+                <Link to="/book">Book Now</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="text-base px-8 border-background/30 text-background hover:bg-background/10 hover:text-background">
+                <Link to="/services">View Services <ChevronRight className="ml-1 h-4 w-4" /></Link>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Marquee */}
+      <div className="bg-primary py-3 overflow-hidden">
+        <div className="animate-marquee whitespace-nowrap flex">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <span key={i} className="mx-8 text-primary-foreground font-semibold text-sm tracking-widest uppercase flex items-center gap-2">
+              <Sparkles className="h-4 w-4" /> Professional Detailing
+              <span className="mx-4">•</span> Any Car
+              <span className="mx-4">•</span> Experience The Difference
+            </span>
+          ))}
+        </div>
       </div>
-    </div>
+
+      {/* Services */}
+      <section className="py-20">
+        <div className="container">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
+            <p className="text-primary font-semibold uppercase tracking-wide text-sm mb-2">Our Packages</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold">Detailing Services</h2>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {services.map((s, i) => (
+              <motion.div key={s.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.6, delay: i * 0.15 } } }}>
+                <Card className="overflow-hidden group hover:shadow-lg transition-shadow h-full">
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img src={s.image} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-xl font-display font-bold">{s.title}</h3>
+                      <span className="text-xs font-medium bg-accent text-accent-foreground px-3 py-1 rounded-full">{s.time}</span>
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-4">{s.description}</p>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link to="/book">Book This Service</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-20 bg-secondary">
+        <div className="container">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
+            <p className="text-primary font-semibold uppercase tracking-wide text-sm mb-2">Why Choose Us</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold">The Zentra Difference</h2>
+          </motion.div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {trustPoints.map((tp, i) => (
+              <motion.div key={tp.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.6, delay: i * 0.1 } } }}>
+                <Card className="text-center p-6 h-full">
+                  <div className="mx-auto w-12 h-12 bg-accent rounded-full flex items-center justify-center mb-4">
+                    <tp.icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold mb-1">{tp.title}</h3>
+                  <p className="text-sm text-muted-foreground">{tp.desc}</p>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20">
+        <div className="container">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-foreground rounded-2xl p-10 md:p-16 text-center">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-background mb-4">Ready For A Fresh Ride?</h2>
+            <p className="text-background/70 max-w-md mx-auto mb-8">Book your mobile detailing appointment today and experience the Zentra difference.</p>
+            <Button asChild size="lg" className="text-base px-10">
+              <Link to="/book">Book Your Detail</Link>
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+    </>
   );
 };
 

@@ -1,0 +1,230 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent } from "@/components/ui/card";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { CalendarIcon, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
+
+const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
+
+const services = [
+  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs" },
+  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs" },
+  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs" },
+];
+
+const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
+
+const BookAppointment = () => {
+  const { toast } = useToast();
+  const [step, setStep] = useState(0);
+  const [service, setService] = useState("");
+  const [date, setDate] = useState<Date>();
+  const [time, setTime] = useState("");
+  const [vehicle, setVehicle] = useState({ make: "", model: "", size: "" });
+  const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
+  const [submitted, setSubmitted] = useState(false);
+
+  const canNext = () => {
+    if (step === 0) return !!service;
+    if (step === 1) return !!date && !!time;
+    if (step === 2) return !!vehicle.make && !!vehicle.model && !!vehicle.size;
+    if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address;
+    return true;
+  };
+
+  const handleSubmit = () => {
+    setSubmitted(true);
+    toast({ title: "Booking Confirmed!", description: "We'll reach out to confirm your appointment." });
+  };
+
+  if (submitted) {
+    return (
+      <section className="py-20">
+        <div className="container max-w-lg">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center">
+            <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+              <Check className="h-8 w-8 text-primary" />
+            </div>
+            <h1 className="text-3xl font-display font-bold mb-4">Booking Confirmed!</h1>
+            <p className="text-muted-foreground mb-6">Thank you, {contact.name}. We'll contact you to confirm your {services.find(s => s.id === service)?.name} on {date && format(date, "MMMM d, yyyy")} at {time}.</p>
+            <Card>
+              <CardContent className="p-6 text-left space-y-2 text-sm">
+                <p><span className="font-semibold">Service:</span> {services.find(s => s.id === service)?.name}</p>
+                <p><span className="font-semibold">Date:</span> {date && format(date, "MMMM d, yyyy")}</p>
+                <p><span className="font-semibold">Time:</span> {time}</p>
+                <p><span className="font-semibold">Vehicle:</span> {vehicle.make} {vehicle.model} ({vehicle.size})</p>
+                <p><span className="font-semibold">Address:</span> {contact.address}</p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="py-20">
+      <div className="container max-w-2xl">
+        <div className="text-center mb-10">
+          <p className="text-primary font-semibold uppercase tracking-wide text-sm mb-2">Schedule Your Detail</p>
+          <h1 className="text-3xl md:text-5xl font-display font-bold">Book Appointment</h1>
+        </div>
+
+        {/* Steps indicator */}
+        <div className="flex items-center justify-between mb-10">
+          {steps.map((s, i) => (
+            <div key={s} className="flex items-center">
+              <div className={cn("w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors", i <= step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
+                {i < step ? <Check className="h-4 w-4" /> : i + 1}
+              </div>
+              {i < steps.length - 1 && <div className={cn("hidden sm:block w-8 md:w-16 h-0.5 mx-1", i < step ? "bg-primary" : "bg-muted")} />}
+            </div>
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+            <Card>
+              <CardContent className="p-6 md:p-8">
+                {step === 0 && (
+                  <div className="space-y-4">
+                    <h2 className="text-xl font-display font-bold mb-4">Choose a Service</h2>
+                    {services.map((s) => (
+                      <button key={s.id} onClick={() => setService(s.id)} className={cn("w-full text-left p-4 rounded-lg border-2 transition-all", service === s.id ? "border-primary bg-accent" : "border-border hover:border-primary/50")}>
+                        <div className="flex justify-between items-center">
+                          <span className="font-semibold">{s.name}</span>
+                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{s.time}</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {step === 1 && (
+                  <div className="space-y-6">
+                    <h2 className="text-xl font-display font-bold">Pick Date & Time</h2>
+                    <div>
+                      <Label className="mb-2 block">Date</Label>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button variant="outline" className={cn("w-full justify-start text-left", !date && "text-muted-foreground")}>
+                            <CalendarIcon className="mr-2 h-4 w-4" />
+                            {date ? format(date, "PPP") : "Select a date"}
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar mode="single" selected={date} onSelect={setDate} disabled={(d) => d < new Date()} className="pointer-events-auto" />
+                        </PopoverContent>
+                      </Popover>
+                    </div>
+                    <div>
+                      <Label className="mb-2 block">Time</Label>
+                      <div className="grid grid-cols-4 gap-2">
+                        {timeSlots.map((t) => (
+                          <button key={t} onClick={() => setTime(t)} className={cn("py-2 px-3 rounded-lg border text-sm font-medium transition-all", time === t ? "border-primary bg-accent text-accent-foreground" : "border-border hover:border-primary/50")}>
+                            {t}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {step === 2 && (
+                  <div className="space-y-4">
+                    <h2 className="text-xl font-display font-bold mb-4">Vehicle Info</h2>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Make</Label>
+                        <Input placeholder="e.g. Toyota" value={vehicle.make} onChange={(e) => setVehicle({ ...vehicle, make: e.target.value })} maxLength={50} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Model</Label>
+                        <Input placeholder="e.g. Camry" value={vehicle.model} onChange={(e) => setVehicle({ ...vehicle, model: e.target.value })} maxLength={50} />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Vehicle Size</Label>
+                      <Select value={vehicle.size} onValueChange={(v) => setVehicle({ ...vehicle, size: v })}>
+                        <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="sedan">Sedan / Coupe</SelectItem>
+                          <SelectItem value="suv">SUV / Crossover</SelectItem>
+                          <SelectItem value="truck">Truck</SelectItem>
+                          <SelectItem value="van">Van / Minivan</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                )}
+
+                {step === 3 && (
+                  <div className="space-y-4">
+                    <h2 className="text-xl font-display font-bold mb-4">Contact Details</h2>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Full Name</Label>
+                        <Input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} maxLength={100} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Phone</Label>
+                        <Input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} maxLength={20} />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Email</Label>
+                      <Input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} maxLength={255} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Service Address</Label>
+                      <Input placeholder="Where should we come?" value={contact.address} onChange={(e) => setContact({ ...contact, address: e.target.value })} maxLength={300} />
+                    </div>
+                  </div>
+                )}
+
+                {step === 4 && (
+                  <div className="space-y-4">
+                    <h2 className="text-xl font-display font-bold mb-4">Confirm Booking</h2>
+                    <div className="space-y-3 text-sm">
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{services.find(s => s.id === service)?.name}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Vehicle</span><span className="font-semibold">{vehicle.make} {vehicle.model} ({vehicle.size})</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
+                      <div className="flex justify-between py-2"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex justify-between mt-8">
+                  <Button variant="outline" onClick={() => setStep(step - 1)} disabled={step === 0}>
+                    <ChevronLeft className="mr-1 h-4 w-4" /> Back
+                  </Button>
+                  {step < 4 ? (
+                    <Button onClick={() => setStep(step + 1)} disabled={!canNext()}>
+                      Next <ChevronRight className="ml-1 h-4 w-4" />
+                    </Button>
+                  ) : (
+                    <Button onClick={handleSubmit}>Confirm Booking</Button>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+};
+
+export default BookAppointment;
