@@ -11,6 +11,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
 
@@ -31,6 +32,7 @@ const BookAppointment = () => {
   const [vehicle, setVehicle] = useState({ make: "", model: "", size: "" });
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const canNext = () => {
     if (step === 0) return !!service;
@@ -40,9 +42,32 @@ const BookAppointment = () => {
     return true;
   };
 
-  const handleSubmit = () => {
-    setSubmitted(true);
-    toast({ title: "Booking Confirmed!", description: "We'll reach out to confirm your appointment." });
+  const handleSubmit = async () => {
+    if (!date) return;
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("bookings").insert({
+        service: services.find(s => s.id === service)?.name || service,
+        booking_date: format(date, "yyyy-MM-dd"),
+        booking_time: time,
+        vehicle_make: vehicle.make.trim(),
+        vehicle_model: vehicle.model.trim(),
+        vehicle_size: vehicle.size,
+        customer_name: contact.name.trim(),
+        customer_email: contact.email.trim(),
+        customer_phone: contact.phone.trim(),
+        customer_address: contact.address.trim(),
+        status: "pending",
+      } as any);
+
+      if (error) throw error;
+      setSubmitted(true);
+      toast({ title: "Booking Confirmed!", description: "We'll reach out to confirm your appointment." });
+    } catch (err: any) {
+      toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -50,7 +75,7 @@ const BookAppointment = () => {
       <section className="py-20">
         <div className="container max-w-lg">
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center">
-            <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <div className="mx-auto w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-6">
               <Check className="h-8 w-8 text-primary" />
             </div>
             <h1 className="text-3xl font-display font-bold mb-4">Booking Confirmed!</h1>
@@ -215,7 +240,9 @@ const BookAppointment = () => {
                       Next <ChevronRight className="ml-1 h-4 w-4" />
                     </Button>
                   ) : (
-                    <Button onClick={handleSubmit}>Confirm Booking</Button>
+                    <Button onClick={handleSubmit} disabled={submitting}>
+                      {submitting ? "Submitting..." : "Confirm Booking"}
+                    </Button>
                   )}
                 </div>
               </CardContent>
