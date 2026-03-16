@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
 
@@ -29,7 +30,7 @@ const BookAppointment = () => {
   const [service, setService] = useState("");
   const [date, setDate] = useState<Date>();
   const [time, setTime] = useState("");
-  const [vehicle, setVehicle] = useState({ make: "", model: "", size: "" });
+  const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "" }]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -37,7 +38,7 @@ const BookAppointment = () => {
   const canNext = () => {
     if (step === 0) return !!service;
     if (step === 1) return !!date && !!time;
-    if (step === 2) return !!vehicle.make && !!vehicle.model && !!vehicle.size;
+    if (step === 2) return vehicles.every(v => !!v.make && !!v.model && !!v.size);
     if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address;
     return true;
   };
@@ -46,19 +47,21 @@ const BookAppointment = () => {
     if (!date) return;
     setSubmitting(true);
     try {
-      const { error } = await supabase.from("bookings").insert({
+      const bookings = vehicles.map(v => ({
         service: services.find(s => s.id === service)?.name || service,
         booking_date: format(date, "yyyy-MM-dd"),
         booking_time: time,
-        vehicle_make: vehicle.make.trim(),
-        vehicle_model: vehicle.model.trim(),
-        vehicle_size: vehicle.size,
+        vehicle_make: v.make,
+        vehicle_model: v.model,
+        vehicle_size: v.size,
         customer_name: contact.name.trim(),
         customer_email: contact.email.trim(),
         customer_phone: contact.phone.trim(),
         customer_address: contact.address.trim(),
         status: "pending",
-      } as any);
+      } as any));
+
+      const { error } = await supabase.from("bookings").insert(bookings);
 
       if (error) throw error;
       setSubmitted(true);
@@ -85,7 +88,9 @@ const BookAppointment = () => {
                 <p><span className="font-semibold">Service:</span> {services.find(s => s.id === service)?.name}</p>
                 <p><span className="font-semibold">Date:</span> {date && format(date, "MMMM d, yyyy")}</p>
                 <p><span className="font-semibold">Time:</span> {time}</p>
-                <p><span className="font-semibold">Vehicle:</span> {vehicle.make} {vehicle.model} ({vehicle.size})</p>
+                {vehicles.map((v, i) => (
+                  <p key={i}><span className="font-semibold">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}:</span> {v.make} {v.model} ({v.size})</p>
+                ))}
                 <p><span className="font-semibold">Address:</span> {contact.address}</p>
               </CardContent>
             </Card>
@@ -164,31 +169,7 @@ const BookAppointment = () => {
                 )}
 
                 {step === 2 && (
-                  <div className="space-y-4">
-                    <h2 className="text-xl font-display font-bold mb-4">Vehicle Info</h2>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label>Make</Label>
-                        <Input placeholder="e.g. Toyota" value={vehicle.make} onChange={(e) => setVehicle({ ...vehicle, make: e.target.value })} maxLength={50} />
-                      </div>
-                      <div className="space-y-2">
-                        <Label>Model</Label>
-                        <Input placeholder="e.g. Camry" value={vehicle.model} onChange={(e) => setVehicle({ ...vehicle, model: e.target.value })} maxLength={50} />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Vehicle Size</Label>
-                      <Select value={vehicle.size} onValueChange={(v) => setVehicle({ ...vehicle, size: v })}>
-                        <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="sedan">Sedan / Coupe</SelectItem>
-                          <SelectItem value="suv">SUV / Crossover</SelectItem>
-                          <SelectItem value="truck">Truck</SelectItem>
-                          <SelectItem value="van">Van / Minivan</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
+                  <VehicleStep vehicles={vehicles} onChange={setVehicles} />
                 )}
 
                 {step === 3 && (
@@ -222,7 +203,9 @@ const BookAppointment = () => {
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{services.find(s => s.id === service)?.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Vehicle</span><span className="font-semibold">{vehicle.make} {vehicle.model} ({vehicle.size})</span></div>
+                      {vehicles.map((v, i) => (
+                        <div key={i} className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span><span className="font-semibold">{v.make} {v.model} ({v.size})</span></div>
+                      ))}
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>

@@ -1,0 +1,103 @@
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Plus, Trash2 } from "lucide-react";
+import { vehicleMakes, vehicleMakesModels } from "@/data/vehicleData";
+
+export interface VehicleEntry {
+  make: string;
+  model: string;
+  size: string;
+}
+
+interface VehicleStepProps {
+  vehicles: VehicleEntry[];
+  onChange: (vehicles: VehicleEntry[]) => void;
+}
+
+const VehicleStep = ({ vehicles, onChange }: VehicleStepProps) => {
+  const updateVehicle = (index: number, field: keyof VehicleEntry, value: string) => {
+    const updated = [...vehicles];
+    if (field === "make") {
+      updated[index] = { make: value, model: "", size: updated[index].size };
+    } else {
+      updated[index] = { ...updated[index], [field]: value };
+    }
+    onChange(updated);
+  };
+
+  const addVehicle = () => {
+    onChange([...vehicles, { make: "", model: "", size: "" }]);
+  };
+
+  const removeVehicle = (index: number) => {
+    onChange(vehicles.filter((_, i) => i !== index));
+  };
+
+  return (
+    <div className="space-y-6">
+      <h2 className="text-xl font-display font-bold">Vehicle Info</h2>
+
+      {vehicles.map((v, i) => (
+        <div key={i} className="space-y-4 p-4 rounded-lg border border-border relative">
+          {vehicles.length > 1 && (
+            <>
+              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Vehicle {i + 1}</span>
+              <button
+                onClick={() => removeVehicle(i)}
+                className="absolute top-4 right-4 text-muted-foreground hover:text-destructive transition-colors"
+                aria-label="Remove vehicle"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </>
+          )}
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Make</Label>
+              <Select value={v.make} onValueChange={(val) => updateVehicle(i, "make", val)}>
+                <SelectTrigger><SelectValue placeholder="Select make" /></SelectTrigger>
+                <SelectContent>
+                  {vehicleMakes.map((make) => (
+                    <SelectItem key={make} value={make}>{make}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Model</Label>
+              <Select value={v.model} onValueChange={(val) => updateVehicle(i, "model", val)} disabled={!v.make}>
+                <SelectTrigger><SelectValue placeholder={v.make ? "Select model" : "Select make first"} /></SelectTrigger>
+                <SelectContent>
+                  {v.make && vehicleMakesModels[v.make]?.map((model) => (
+                    <SelectItem key={model} value={model}>{model}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Vehicle Size</Label>
+            <Select value={v.size} onValueChange={(val) => updateVehicle(i, "size", val)}>
+              <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="sedan">Sedan / Coupe</SelectItem>
+                <SelectItem value="suv">SUV / Crossover</SelectItem>
+                <SelectItem value="truck">Truck</SelectItem>
+                <SelectItem value="van">Van / Minivan</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      ))}
+
+      <Button type="button" variant="outline" size="sm" onClick={addVehicle} className="w-full border-dashed">
+        <Plus className="mr-2 h-4 w-4" /> Add Another Vehicle
+      </Button>
+    </div>
+  );
+};
+
+export default VehicleStep;
