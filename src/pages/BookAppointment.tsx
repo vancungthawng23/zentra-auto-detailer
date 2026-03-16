@@ -133,11 +133,7 @@ const BookAppointment = () => {
                 {appliedPromo && (
                   <div className="pt-2 mt-2 border-t border-border">
                     <p className="text-primary font-semibold">🎉 {appliedPromo.discount}% discount applied (Code: {appliedPromo.code})</p>
-                    <p><span className="font-semibold">Total:</span> <span className="line-through text-muted-foreground">${basePrice.toFixed(2)}</span> <span className="text-primary font-bold">${finalPrice.toFixed(2)}</span></p>
                   </div>
-                )}
-                {!appliedPromo && (
-                  <p><span className="font-semibold">Total:</span> ${basePrice.toFixed(2)}</p>
                 )}
               </CardContent>
             </Card>
