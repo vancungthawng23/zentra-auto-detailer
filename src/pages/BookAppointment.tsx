@@ -169,31 +169,7 @@ const BookAppointment = () => {
                 )}
 
                 {step === 2 && (
-                  <div className="space-y-4">
-                    <h2 className="text-xl font-display font-bold mb-4">Vehicle Info</h2>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label>Make</Label>
-                        <Input placeholder="e.g. Toyota" value={vehicle.make} onChange={(e) => setVehicle({ ...vehicle, make: e.target.value })} maxLength={50} />
-                      </div>
-                      <div className="space-y-2">
-                        <Label>Model</Label>
-                        <Input placeholder="e.g. Camry" value={vehicle.model} onChange={(e) => setVehicle({ ...vehicle, model: e.target.value })} maxLength={50} />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Vehicle Size</Label>
-                      <Select value={vehicle.size} onValueChange={(v) => setVehicle({ ...vehicle, size: v })}>
-                        <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="sedan">Sedan / Coupe</SelectItem>
-                          <SelectItem value="suv">SUV / Crossover</SelectItem>
-                          <SelectItem value="truck">Truck</SelectItem>
-                          <SelectItem value="van">Van / Minivan</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
+                  <VehicleStep vehicles={vehicles} onChange={setVehicles} />
                 )}
 
                 {step === 3 && (
