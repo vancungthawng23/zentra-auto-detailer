@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CalendarIcon, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarIcon, Check, ChevronLeft, ChevronRight, Tag, BadgePercent } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,10 +16,18 @@ import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
 
+const VALID_PROMO_CODES: Record<string, number> = {
+  "FIRST10": 10,
+  "FIRST15": 15,
+  "FIRST20": 20,
+  "FIRST25": 25,
+  "DETAIL10": 10,
+};
+
 const services = [
-  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs" },
-  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs" },
-  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs" },
+  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs", price: 150 },
+  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs", price: 150 },
+  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs", price: 250 },
 ];
 
 const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
