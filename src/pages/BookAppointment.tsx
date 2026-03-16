@@ -88,7 +88,9 @@ const BookAppointment = () => {
                 <p><span className="font-semibold">Service:</span> {services.find(s => s.id === service)?.name}</p>
                 <p><span className="font-semibold">Date:</span> {date && format(date, "MMMM d, yyyy")}</p>
                 <p><span className="font-semibold">Time:</span> {time}</p>
-                <p><span className="font-semibold">Vehicle:</span> {vehicle.make} {vehicle.model} ({vehicle.size})</p>
+                {vehicles.map((v, i) => (
+                  <p key={i}><span className="font-semibold">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}:</span> {v.make} {v.model} ({v.size})</p>
+                ))}
                 <p><span className="font-semibold">Address:</span> {contact.address}</p>
               </CardContent>
             </Card>
