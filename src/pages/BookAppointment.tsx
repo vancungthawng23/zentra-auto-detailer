@@ -47,19 +47,21 @@ const BookAppointment = () => {
     if (!date) return;
     setSubmitting(true);
     try {
-      const { error } = await supabase.from("bookings").insert({
+      const bookings = vehicles.map(v => ({
         service: services.find(s => s.id === service)?.name || service,
         booking_date: format(date, "yyyy-MM-dd"),
         booking_time: time,
-        vehicle_make: vehicle.make.trim(),
-        vehicle_model: vehicle.model.trim(),
-        vehicle_size: vehicle.size,
+        vehicle_make: v.make,
+        vehicle_model: v.model,
+        vehicle_size: v.size,
         customer_name: contact.name.trim(),
         customer_email: contact.email.trim(),
         customer_phone: contact.phone.trim(),
         customer_address: contact.address.trim(),
         status: "pending",
-      } as any);
+      } as any));
+
+      const { error } = await supabase.from("bookings").insert(bookings);
 
       if (error) throw error;
       setSubmitted(true);
