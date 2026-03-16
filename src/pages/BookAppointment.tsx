@@ -250,7 +250,7 @@ const BookAppointment = () => {
                   <div className="space-y-4">
                     <h2 className="text-xl font-display font-bold mb-4">Confirm Booking</h2>
                     <div className="space-y-3 text-sm">
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{services.find(s => s.id === service)?.name}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{selectedService?.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
                       {vehicles.map((v, i) => (
@@ -259,7 +259,59 @@ const BookAppointment = () => {
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
-                      <div className="flex justify-between py-2"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                    </div>
+
+                    {/* Promo Code Section */}
+                    <div className="mt-6 p-4 rounded-xl border-2 border-dashed border-primary/30 bg-accent/30">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Tag className="h-4 w-4 text-primary" />
+                        <span className="text-sm font-semibold">Have a promo code?</span>
+                      </div>
+                      {appliedPromo ? (
+                        <div className="flex items-center justify-between bg-primary/10 rounded-lg px-4 py-3">
+                          <div className="flex items-center gap-2">
+                            <BadgePercent className="h-5 w-5 text-primary" />
+                            <span className="font-bold text-primary">{appliedPromo.code}</span>
+                            <span className="text-sm text-muted-foreground">– {appliedPromo.discount}% off</span>
+                          </div>
+                          <Button variant="ghost" size="sm" onClick={removePromo} className="text-destructive hover:text-destructive">
+                            Remove
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="flex gap-2">
+                          <Input
+                            placeholder="Enter promo code"
+                            value={promoCode}
+                            onChange={(e) => { setPromoCode(e.target.value.toUpperCase()); setPromoError(""); }}
+                            maxLength={20}
+                            className="uppercase tracking-wide"
+                          />
+                          <Button onClick={applyPromoCode} disabled={!promoCode.trim()} variant="outline">
+                            Apply
+                          </Button>
+                        </div>
+                      )}
+                      {promoError && <p className="text-destructive text-xs mt-2">{promoError}</p>}
+                    </div>
+
+                    {/* Pricing Summary */}
+                    <div className="mt-4 p-4 rounded-xl bg-muted/50 space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">{selectedService?.name} × {vehicles.length} vehicle{vehicles.length > 1 ? "s" : ""}</span>
+                        <span>${basePrice.toFixed(2)}</span>
+                      </div>
+                      {appliedPromo && (
+                        <div className="flex justify-between text-sm text-primary">
+                          <span>Discount ({appliedPromo.discount}%)</span>
+                          <span>-${discountAmount.toFixed(2)}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between pt-2 border-t border-border font-bold text-lg">
+                        <span>Total</span>
+                        <span className={appliedPromo ? "text-primary" : ""}>${finalPrice.toFixed(2)}</span>
+                      </div>
                     </div>
                   </div>
                 )}
