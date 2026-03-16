@@ -45,6 +45,7 @@ const trustPoints = [
 const Index = () => {
   return (
     <>
+      <PromoPopup />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
