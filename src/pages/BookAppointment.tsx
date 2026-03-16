@@ -177,8 +177,11 @@ const BookAppointment = () => {
                     {services.map((s) => (
                       <button key={s.id} onClick={() => setService(s.id)} className={cn("w-full text-left p-4 rounded-lg border-2 transition-all", service === s.id ? "border-primary bg-accent" : "border-border hover:border-primary/50")}>
                         <div className="flex justify-between items-center">
-                          <span className="font-semibold">{s.name}</span>
-                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{s.time}</span>
+                          <div>
+                            <span className="font-semibold">{s.name}</span>
+                            <span className="text-xs text-muted-foreground ml-2">{s.time}</span>
+                          </div>
+                          <span className="text-sm font-bold text-primary">${s.price}</span>
                         </div>
                       </button>
                     ))}
