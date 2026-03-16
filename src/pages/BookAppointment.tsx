@@ -181,7 +181,7 @@ const BookAppointment = () => {
                             <span className="font-semibold">{s.name}</span>
                             <span className="text-xs text-muted-foreground ml-2">{s.time}</span>
                           </div>
-                          <span className="text-sm font-bold text-primary">${s.price}</span>
+                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{s.time}</span>
                         </div>
                       </button>
                     ))}
