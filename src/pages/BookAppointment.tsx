@@ -123,13 +123,22 @@ const BookAppointment = () => {
             <p className="text-muted-foreground mb-6">Thank you, {contact.name}. We'll contact you to confirm your {services.find(s => s.id === service)?.name} on {date && format(date, "MMMM d, yyyy")} at {time}.</p>
             <Card>
               <CardContent className="p-6 text-left space-y-2 text-sm">
-                <p><span className="font-semibold">Service:</span> {services.find(s => s.id === service)?.name}</p>
+                <p><span className="font-semibold">Service:</span> {selectedService?.name}</p>
                 <p><span className="font-semibold">Date:</span> {date && format(date, "MMMM d, yyyy")}</p>
                 <p><span className="font-semibold">Time:</span> {time}</p>
                 {vehicles.map((v, i) => (
                   <p key={i}><span className="font-semibold">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}:</span> {v.make} {v.model} ({v.size})</p>
                 ))}
                 <p><span className="font-semibold">Address:</span> {contact.address}</p>
+                {appliedPromo && (
+                  <div className="pt-2 mt-2 border-t border-border">
+                    <p className="text-primary font-semibold">🎉 {appliedPromo.discount}% discount applied (Code: {appliedPromo.code})</p>
+                    <p><span className="font-semibold">Total:</span> <span className="line-through text-muted-foreground">${basePrice.toFixed(2)}</span> <span className="text-primary font-bold">${finalPrice.toFixed(2)}</span></p>
+                  </div>
+                )}
+                {!appliedPromo && (
+                  <p><span className="font-semibold">Total:</span> ${basePrice.toFixed(2)}</p>
+                )}
               </CardContent>
             </Card>
           </motion.div>
