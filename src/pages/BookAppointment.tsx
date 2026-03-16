@@ -30,7 +30,7 @@ const BookAppointment = () => {
   const [service, setService] = useState("");
   const [date, setDate] = useState<Date>();
   const [time, setTime] = useState("");
-  const [vehicle, setVehicle] = useState({ make: "", model: "", size: "" });
+  const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "" }]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
