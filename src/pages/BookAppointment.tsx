@@ -292,23 +292,12 @@ const BookAppointment = () => {
                       {promoError && <p className="text-destructive text-xs mt-2">{promoError}</p>}
                     </div>
 
-                    {/* Pricing Summary */}
-                    <div className="mt-4 p-4 rounded-xl bg-muted/50 space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">{selectedService?.name} × {vehicles.length} vehicle{vehicles.length > 1 ? "s" : ""}</span>
-                        <span>${basePrice.toFixed(2)}</span>
+                    {/* Discount confirmation */}
+                    {appliedPromo && (
+                      <div className="mt-4 p-4 rounded-xl bg-primary/10 border border-primary/20 text-center">
+                        <p className="text-primary font-bold text-sm">🎉 {appliedPromo.discount}% discount will be applied when service is completed</p>
                       </div>
-                      {appliedPromo && (
-                        <div className="flex justify-between text-sm text-primary">
-                          <span>Discount ({appliedPromo.discount}%)</span>
-                          <span>-${discountAmount.toFixed(2)}</span>
-                        </div>
-                      )}
-                      <div className="flex justify-between pt-2 border-t border-border font-bold text-lg">
-                        <span>Total</span>
-                        <span className={appliedPromo ? "text-primary" : ""}>${finalPrice.toFixed(2)}</span>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 )}
 
