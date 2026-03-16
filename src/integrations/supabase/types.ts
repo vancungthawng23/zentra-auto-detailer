@@ -23,7 +23,10 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string
+          discount_percent: number | null
           id: string
+          price: number | null
+          promo_code: string | null
           service: string
           status: string
           updated_at: string
@@ -39,7 +42,10 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string
+          discount_percent?: number | null
           id?: string
+          price?: number | null
+          promo_code?: string | null
           service: string
           status?: string
           updated_at?: string
@@ -55,7 +61,10 @@ export type Database = {
           customer_email?: string
           customer_name?: string
           customer_phone?: string
+          discount_percent?: number | null
           id?: string
+          price?: number | null
+          promo_code?: string | null
           service?: string
           status?: string
           updated_at?: string

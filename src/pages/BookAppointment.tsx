@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CalendarIcon, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarIcon, Check, ChevronLeft, ChevronRight, Tag, BadgePercent } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,10 +16,18 @@ import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
 
+const VALID_PROMO_CODES: Record<string, number> = {
+  "FIRST10": 10,
+  "FIRST15": 15,
+  "FIRST20": 20,
+  "FIRST25": 25,
+  "DETAIL10": 10,
+};
+
 const services = [
-  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs" },
-  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs" },
-  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs" },
+  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs", price: 150 },
+  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs", price: 150 },
+  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs", price: 250 },
 ];
 
 const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
@@ -32,8 +40,35 @@ const BookAppointment = () => {
   const [time, setTime] = useState("");
   const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "" }]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
+  const [promoCode, setPromoCode] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
+  const [promoError, setPromoError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const selectedService = services.find(s => s.id === service);
+  const basePrice = selectedService ? selectedService.price * vehicles.length : 0;
+  const discountAmount = appliedPromo ? (basePrice * appliedPromo.discount) / 100 : 0;
+  const finalPrice = basePrice - discountAmount;
+
+  const applyPromoCode = () => {
+    const code = promoCode.trim().toUpperCase();
+    const discount = VALID_PROMO_CODES[code];
+    if (discount) {
+      setAppliedPromo({ code, discount });
+      setPromoError("");
+      toast({ title: "Promo Applied!", description: `${discount}% discount has been applied.` });
+    } else {
+      setAppliedPromo(null);
+      setPromoError("Invalid promo code");
+    }
+  };
+
+  const removePromo = () => {
+    setAppliedPromo(null);
+    setPromoCode("");
+    setPromoError("");
+  };
 
   const canNext = () => {
     if (step === 0) return !!service;
@@ -48,7 +83,7 @@ const BookAppointment = () => {
     setSubmitting(true);
     try {
       const bookings = vehicles.map(v => ({
-        service: services.find(s => s.id === service)?.name || service,
+        service: selectedService?.name || service,
         booking_date: format(date, "yyyy-MM-dd"),
         booking_time: time,
         vehicle_make: v.make,
@@ -59,6 +94,9 @@ const BookAppointment = () => {
         customer_phone: contact.phone.trim(),
         customer_address: contact.address.trim(),
         status: "pending",
+        promo_code: appliedPromo?.code || null,
+        discount_percent: appliedPromo?.discount || 0,
+        price: appliedPromo ? (selectedService?.price || 0) * (1 - appliedPromo.discount / 100) : (selectedService?.price || 0),
       } as any));
 
       const { error } = await supabase.from("bookings").insert(bookings);
@@ -85,13 +123,22 @@ const BookAppointment = () => {
             <p className="text-muted-foreground mb-6">Thank you, {contact.name}. We'll contact you to confirm your {services.find(s => s.id === service)?.name} on {date && format(date, "MMMM d, yyyy")} at {time}.</p>
             <Card>
               <CardContent className="p-6 text-left space-y-2 text-sm">
-                <p><span className="font-semibold">Service:</span> {services.find(s => s.id === service)?.name}</p>
+                <p><span className="font-semibold">Service:</span> {selectedService?.name}</p>
                 <p><span className="font-semibold">Date:</span> {date && format(date, "MMMM d, yyyy")}</p>
                 <p><span className="font-semibold">Time:</span> {time}</p>
                 {vehicles.map((v, i) => (
                   <p key={i}><span className="font-semibold">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}:</span> {v.make} {v.model} ({v.size})</p>
                 ))}
                 <p><span className="font-semibold">Address:</span> {contact.address}</p>
+                {appliedPromo && (
+                  <div className="pt-2 mt-2 border-t border-border">
+                    <p className="text-primary font-semibold">🎉 {appliedPromo.discount}% discount applied (Code: {appliedPromo.code})</p>
+                    <p><span className="font-semibold">Total:</span> <span className="line-through text-muted-foreground">${basePrice.toFixed(2)}</span> <span className="text-primary font-bold">${finalPrice.toFixed(2)}</span></p>
+                  </div>
+                )}
+                {!appliedPromo && (
+                  <p><span className="font-semibold">Total:</span> ${basePrice.toFixed(2)}</p>
+                )}
               </CardContent>
             </Card>
           </motion.div>
@@ -130,8 +177,11 @@ const BookAppointment = () => {
                     {services.map((s) => (
                       <button key={s.id} onClick={() => setService(s.id)} className={cn("w-full text-left p-4 rounded-lg border-2 transition-all", service === s.id ? "border-primary bg-accent" : "border-border hover:border-primary/50")}>
                         <div className="flex justify-between items-center">
-                          <span className="font-semibold">{s.name}</span>
-                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{s.time}</span>
+                          <div>
+                            <span className="font-semibold">{s.name}</span>
+                            <span className="text-xs text-muted-foreground ml-2">{s.time}</span>
+                          </div>
+                          <span className="text-sm font-bold text-primary">${s.price}</span>
                         </div>
                       </button>
                     ))}
@@ -200,7 +250,7 @@ const BookAppointment = () => {
                   <div className="space-y-4">
                     <h2 className="text-xl font-display font-bold mb-4">Confirm Booking</h2>
                     <div className="space-y-3 text-sm">
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{services.find(s => s.id === service)?.name}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{selectedService?.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
                       {vehicles.map((v, i) => (
@@ -209,7 +259,59 @@ const BookAppointment = () => {
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
-                      <div className="flex justify-between py-2"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                    </div>
+
+                    {/* Promo Code Section */}
+                    <div className="mt-6 p-4 rounded-xl border-2 border-dashed border-primary/30 bg-accent/30">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Tag className="h-4 w-4 text-primary" />
+                        <span className="text-sm font-semibold">Have a promo code?</span>
+                      </div>
+                      {appliedPromo ? (
+                        <div className="flex items-center justify-between bg-primary/10 rounded-lg px-4 py-3">
+                          <div className="flex items-center gap-2">
+                            <BadgePercent className="h-5 w-5 text-primary" />
+                            <span className="font-bold text-primary">{appliedPromo.code}</span>
+                            <span className="text-sm text-muted-foreground">– {appliedPromo.discount}% off</span>
+                          </div>
+                          <Button variant="ghost" size="sm" onClick={removePromo} className="text-destructive hover:text-destructive">
+                            Remove
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="flex gap-2">
+                          <Input
+                            placeholder="Enter promo code"
+                            value={promoCode}
+                            onChange={(e) => { setPromoCode(e.target.value.toUpperCase()); setPromoError(""); }}
+                            maxLength={20}
+                            className="uppercase tracking-wide"
+                          />
+                          <Button onClick={applyPromoCode} disabled={!promoCode.trim()} variant="outline">
+                            Apply
+                          </Button>
+                        </div>
+                      )}
+                      {promoError && <p className="text-destructive text-xs mt-2">{promoError}</p>}
+                    </div>
+
+                    {/* Pricing Summary */}
+                    <div className="mt-4 p-4 rounded-xl bg-muted/50 space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">{selectedService?.name} × {vehicles.length} vehicle{vehicles.length > 1 ? "s" : ""}</span>
+                        <span>${basePrice.toFixed(2)}</span>
+                      </div>
+                      {appliedPromo && (
+                        <div className="flex justify-between text-sm text-primary">
+                          <span>Discount ({appliedPromo.discount}%)</span>
+                          <span>-${discountAmount.toFixed(2)}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between pt-2 border-t border-border font-bold text-lg">
+                        <span>Total</span>
+                        <span className={appliedPromo ? "text-primary" : ""}>${finalPrice.toFixed(2)}</span>
+                      </div>
                     </div>
                   </div>
                 )}
