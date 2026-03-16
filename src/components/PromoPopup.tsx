@@ -105,7 +105,7 @@ const PromoPopup = () => {
               className="mt-6 bg-background/10 border border-background/20 rounded-lg px-4 py-3"
             >
               <p className="text-xs text-background/50 mb-1">Use promo code</p>
-              <p className="text-lg font-bold tracking-widest text-primary">FIRST25</p>
+              <p className="text-lg font-bold tracking-widest text-primary">FIRST20</p>
             </motion.div>
 
             <motion.p
