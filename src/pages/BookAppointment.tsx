@@ -133,11 +133,7 @@ const BookAppointment = () => {
                 {appliedPromo && (
                   <div className="pt-2 mt-2 border-t border-border">
                     <p className="text-primary font-semibold">🎉 {appliedPromo.discount}% discount applied (Code: {appliedPromo.code})</p>
-                    <p><span className="font-semibold">Total:</span> <span className="line-through text-muted-foreground">${basePrice.toFixed(2)}</span> <span className="text-primary font-bold">${finalPrice.toFixed(2)}</span></p>
                   </div>
-                )}
-                {!appliedPromo && (
-                  <p><span className="font-semibold">Total:</span> ${basePrice.toFixed(2)}</p>
                 )}
               </CardContent>
             </Card>
@@ -181,7 +177,7 @@ const BookAppointment = () => {
                             <span className="font-semibold">{s.name}</span>
                             <span className="text-xs text-muted-foreground ml-2">{s.time}</span>
                           </div>
-                          <span className="text-sm font-bold text-primary">${s.price}</span>
+                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{s.time}</span>
                         </div>
                       </button>
                     ))}
@@ -296,23 +292,12 @@ const BookAppointment = () => {
                       {promoError && <p className="text-destructive text-xs mt-2">{promoError}</p>}
                     </div>
 
-                    {/* Pricing Summary */}
-                    <div className="mt-4 p-4 rounded-xl bg-muted/50 space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">{selectedService?.name} × {vehicles.length} vehicle{vehicles.length > 1 ? "s" : ""}</span>
-                        <span>${basePrice.toFixed(2)}</span>
+                    {/* Discount confirmation */}
+                    {appliedPromo && (
+                      <div className="mt-4 p-4 rounded-xl bg-primary/10 border border-primary/20 text-center">
+                        <p className="text-primary font-bold text-sm">🎉 {appliedPromo.discount}% discount will be applied when service is completed</p>
                       </div>
-                      {appliedPromo && (
-                        <div className="flex justify-between text-sm text-primary">
-                          <span>Discount ({appliedPromo.discount}%)</span>
-                          <span>-${discountAmount.toFixed(2)}</span>
-                        </div>
-                      )}
-                      <div className="flex justify-between pt-2 border-t border-border font-bold text-lg">
-                        <span>Total</span>
-                        <span className={appliedPromo ? "text-primary" : ""}>${finalPrice.toFixed(2)}</span>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 )}
 
