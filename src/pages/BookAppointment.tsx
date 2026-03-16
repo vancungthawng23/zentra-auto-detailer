@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
 
