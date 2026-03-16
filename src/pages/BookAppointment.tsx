@@ -83,7 +83,7 @@ const BookAppointment = () => {
     setSubmitting(true);
     try {
       const bookings = vehicles.map(v => ({
-        service: services.find(s => s.id === service)?.name || service,
+        service: selectedService?.name || service,
         booking_date: format(date, "yyyy-MM-dd"),
         booking_time: time,
         vehicle_make: v.make,
@@ -94,6 +94,9 @@ const BookAppointment = () => {
         customer_phone: contact.phone.trim(),
         customer_address: contact.address.trim(),
         status: "pending",
+        promo_code: appliedPromo?.code || null,
+        discount_percent: appliedPromo?.discount || 0,
+        price: appliedPromo ? (selectedService?.price || 0) * (1 - appliedPromo.discount / 100) : (selectedService?.price || 0),
       } as any));
 
       const { error } = await supabase.from("bookings").insert(bookings);
