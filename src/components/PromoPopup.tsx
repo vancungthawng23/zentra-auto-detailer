@@ -98,13 +98,23 @@ const PromoPopup = () => {
               </Button>
             </motion.div>
 
-            <motion.p
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="text-xs text-background/40 mt-5"
+              className="mt-6 bg-background/10 border border-background/20 rounded-lg px-4 py-3"
             >
-              New customers only · Discount applied at checkout
+              <p className="text-xs text-background/50 mb-1">Use promo code</p>
+              <p className="text-lg font-bold tracking-widest text-primary">FIRST25</p>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7 }}
+              className="text-xs text-background/40 mt-4"
+            >
+              New customers only · Enter code at booking
             </motion.p>
           </div>
         </motion.div>
