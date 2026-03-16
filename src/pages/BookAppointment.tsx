@@ -182,7 +182,7 @@ const BookAppointment = () => {
                       </div>
                       <div className="space-y-2">
                         <Label>Phone</Label>
-                        <Input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} maxLength={20} />
+                        <Input type="tel" inputMode="numeric" placeholder="(555) 555-5555" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value.replace(/[^0-9()\-\s+]/g, '') })} maxLength={20} />
                       </div>
                     </div>
                     <div className="space-y-2">
