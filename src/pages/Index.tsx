@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PromoPopup from "@/components/PromoPopup";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Clock, Car, Shield, Sparkles, ChevronRight } from "lucide-react";
@@ -44,6 +45,7 @@ const trustPoints = [
 const Index = () => {
   return (
     <>
+      <PromoPopup />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
