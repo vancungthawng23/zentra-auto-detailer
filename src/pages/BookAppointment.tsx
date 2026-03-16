@@ -203,7 +203,9 @@ const BookAppointment = () => {
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{services.find(s => s.id === service)?.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Vehicle</span><span className="font-semibold">{vehicle.make} {vehicle.model} ({vehicle.size})</span></div>
+                      {vehicles.map((v, i) => (
+                        <div key={i} className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span><span className="font-semibold">{v.make} {v.model} ({v.size})</span></div>
+                      ))}
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
