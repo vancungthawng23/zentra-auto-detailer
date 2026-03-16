@@ -40,8 +40,35 @@ const BookAppointment = () => {
   const [time, setTime] = useState("");
   const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "" }]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
+  const [promoCode, setPromoCode] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
+  const [promoError, setPromoError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const selectedService = services.find(s => s.id === service);
+  const basePrice = selectedService ? selectedService.price * vehicles.length : 0;
+  const discountAmount = appliedPromo ? (basePrice * appliedPromo.discount) / 100 : 0;
+  const finalPrice = basePrice - discountAmount;
+
+  const applyPromoCode = () => {
+    const code = promoCode.trim().toUpperCase();
+    const discount = VALID_PROMO_CODES[code];
+    if (discount) {
+      setAppliedPromo({ code, discount });
+      setPromoError("");
+      toast({ title: "Promo Applied!", description: `${discount}% discount has been applied.` });
+    } else {
+      setAppliedPromo(null);
+      setPromoError("Invalid promo code");
+    }
+  };
+
+  const removePromo = () => {
+    setAppliedPromo(null);
+    setPromoCode("");
+    setPromoError("");
+  };
 
   const canNext = () => {
     if (step === 0) return !!service;
