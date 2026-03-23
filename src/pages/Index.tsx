@@ -144,12 +144,16 @@ const Index = () => {
       {/* CTA */}
       <section className="py-20">
         <div className="container">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-foreground rounded-2xl p-10 md:p-16 text-center">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-background mb-4">Ready For A Fresh Ride?</h2>
-            <p className="text-background/70 max-w-md mx-auto mb-8">Book your mobile detailing appointment today and experience the Zentra difference.</p>
-            <Button asChild size="lg" className="text-base px-10">
-              <Link to="/book">Book Your Detail</Link>
-            </Button>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative rounded-2xl overflow-hidden">
+            <img src={ctaImage} alt="Car being detailed" loading="lazy" width={1920} height={640} className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-foreground/70" />
+            <div className="relative p-10 md:p-16 text-center">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-background mb-4">Ready For A Fresh Ride?</h2>
+              <p className="text-background/80 max-w-md mx-auto mb-8">Book your mobile detailing appointment today and experience the Zentra difference.</p>
+              <Button asChild size="lg" className="text-base px-10">
+                <Link to="/book">Book Your Detail</Link>
+              </Button>
+            </div>
           </motion.div>
         </div>
       </section>
