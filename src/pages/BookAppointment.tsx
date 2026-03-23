@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { CalendarIcon, Check, ChevronLeft, ChevronRight, Tag, BadgePercent } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -40,6 +41,7 @@ const BookAppointment = () => {
   const [time, setTime] = useState("");
   const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "" }]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [promoCode, setPromoCode] = useState("");
   const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
   const [promoError, setPromoError] = useState("");
@@ -74,7 +76,7 @@ const BookAppointment = () => {
     if (step === 0) return !!service;
     if (step === 1) return !!date && !!time;
     if (step === 2) return vehicles.every(v => !!v.make && !!v.model && !!v.size);
-    if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address;
+    if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address && agreedToTerms;
     return true;
   };
 
@@ -235,11 +237,37 @@ const BookAppointment = () => {
                       <Label>Email</Label>
                       <Input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} maxLength={255} />
                     </div>
-                    <div className="space-y-2">
-                      <Label>Service Address</Label>
-                      <Input placeholder="Where should we come?" value={contact.address} onChange={(e) => setContact({ ...contact, address: e.target.value })} maxLength={300} />
-                    </div>
-                  </div>
+                     <div className="space-y-2">
+                       <Label>Service Address</Label>
+                       <Input placeholder="Where should we come?" value={contact.address} onChange={(e) => setContact({ ...contact, address: e.target.value })} maxLength={300} />
+                     </div>
+
+                     {/* Agreement section */}
+                     <div className="mt-4 p-4 rounded-xl border border-border bg-muted/50 space-y-3">
+                       <h3 className="text-sm font-semibold">Service Agreement</h3>
+                       <div className="text-xs text-muted-foreground space-y-2 max-h-32 overflow-y-auto pr-2">
+                         <p>By booking a detailing service with Zentra Auto Detailing, you agree to the following:</p>
+                         <ul className="list-disc pl-4 space-y-1">
+                           <li>You authorize Zentra Auto Detailing to perform the selected detailing service on your vehicle at the specified location.</li>
+                           <li>You understand that final pricing may vary based on vehicle condition and size, and will be confirmed before service begins.</li>
+                           <li>Cancellations must be made at least 24 hours in advance. Late cancellations may be subject to a fee.</li>
+                           <li>Zentra Auto Detailing is not responsible for pre-existing damage, scratches, or mechanical issues with the vehicle.</li>
+                           <li>You confirm that all information provided is accurate and that you are the owner or authorized representative of the vehicle.</li>
+                           <li>Promo codes and discounts are subject to terms and conditions and may not be combined with other offers.</li>
+                         </ul>
+                       </div>
+                       <div className="flex items-start gap-3 pt-2 border-t border-border">
+                         <Checkbox
+                           id="agreement"
+                           checked={agreedToTerms}
+                           onCheckedChange={(checked) => setAgreedToTerms(checked === true)}
+                         />
+                         <label htmlFor="agreement" className="text-sm leading-tight cursor-pointer">
+                           I have read and agree to the service agreement and terms above.
+                         </label>
+                       </div>
+                     </div>
+                   </div>
                 )}
 
                 {step === 4 && (
