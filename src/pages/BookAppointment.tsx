@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,7 +56,13 @@ const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:
 
 const BookAppointment = () => {
   const { toast } = useToast();
+  const formTopRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
+
+  const goToStep = (newStep: number) => {
+    setStep(newStep);
+    setTimeout(() => formTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  };
   const [service, setService] = useState("");
   const [date, setDate] = useState<Date>();
   const [time, setTime] = useState("");
@@ -170,7 +176,7 @@ const BookAppointment = () => {
   return (
     <section className="py-20">
       <div className="container max-w-2xl">
-        <div className="text-center mb-10">
+        <div ref={formTopRef} className="text-center mb-10">
           <p className="text-primary font-semibold uppercase tracking-wide text-sm mb-2">Schedule Your Detail</p>
           <h1 className="text-3xl md:text-5xl font-display font-bold">Book Appointment</h1>
         </div>
@@ -402,11 +408,11 @@ const BookAppointment = () => {
                 )}
 
                 <div className="flex justify-between mt-8">
-                  <Button variant="outline" onClick={() => setStep(step - 1)} disabled={step === 0}>
+                  <Button variant="outline" onClick={() => goToStep(step - 1)} disabled={step === 0}>
                     <ChevronLeft className="mr-1 h-4 w-4" /> Back
                   </Button>
                   {step < 4 ? (
-                    <Button onClick={() => setStep(step + 1)} disabled={!canNext()}>
+                    <Button onClick={() => goToStep(step + 1)} disabled={!canNext()}>
                       Next <ChevronRight className="ml-1 h-4 w-4" />
                     </Button>
                   ) : (
