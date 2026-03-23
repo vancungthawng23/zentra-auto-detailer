@@ -337,6 +337,7 @@ const BookAppointment = () => {
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                    </div>
                        
                     {/* Promo Code Section */}
                     <div className="mt-4 p-4 rounded-xl border-2 border-dashed border-primary/30 bg-accent/30">
