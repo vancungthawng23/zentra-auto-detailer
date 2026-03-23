@@ -28,7 +28,7 @@ const services = [
     time: "1.5 – 2 hrs",
   },
   {
-    title: "Premium Detail",
+    title: "Zentra Premium Detail",
     description: "Complete interior + exterior package. Paint correction, ceramic coating prep, engine bay detail, and more.",
     image: premiumImage,
     time: "2.5 – 3 hrs",

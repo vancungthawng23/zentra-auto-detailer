@@ -44,7 +44,7 @@ const services = [
   },
   {
     id: "premium",
-    name: "Premium Detail",
+    name: "Zentra Premium Detail",
     time: "2.5 – 3 hrs",
     description: "Interior + Exterior combined — save 15%",
     startingAt: 208,
