@@ -71,7 +71,7 @@ const PromoPopup = () => {
 
             <div className="mt-4 bg-accent/50 border border-accent rounded-lg px-4 py-2.5 text-center">
               <p className="text-xs text-muted-foreground mb-0.5">Use promo code</p>
-              <p className="text-lg font-bold tracking-widest text-primary">FIRST20</p>
+              <p className="text-lg font-bold tracking-widest text-primary">FIRST10</p>
             </div>
 
             <p className="text-xs text-muted-foreground mt-3 text-center">
