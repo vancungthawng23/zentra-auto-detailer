@@ -17,7 +17,7 @@ const EXTERIOR_PRICES: Record<string, SizePrice> = {
   "3rd_row": { label: "3rd Row", price: 145 },
 };
 
-// Premium = Interior + Exterior – 15%
+// Premium = Interior + Exterior – 5%
 const PREMIUM_PRICES: Record<string, SizePrice> = Object.keys(INTERIOR_PRICES).reduce(
   (acc, key) => {
     const combined = INTERIOR_PRICES[key].price + EXTERIOR_PRICES[key].price;
