@@ -40,14 +40,14 @@ const services = [
     name: "Exterior Detail",
     time: "1.5 – 2 hrs",
     description: "Hand wash, clay bar, polish, wax/sealant & more",
-    startingAt: 140,
+    startingAt: 125,
   },
   {
     id: "premium",
     name: "Zentra Premium Detail",
     time: "2.5 – 3 hrs",
     description: "Interior + Exterior combined — save 15%",
-    startingAt: 208,
+    startingAt: 196,
     badge: "Best Value",
   },
 ];
