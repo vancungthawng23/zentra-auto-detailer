@@ -302,7 +302,7 @@ const BookAppointment = () => {
                        {vehicles.map((v, i) => (
                          <div key={i} className="flex justify-between py-2 border-b">
                            <span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span>
-                           <span className="font-semibold">{v.make} {v.model} ({SIZE_PRICES[v.size]?.label || v.size}) — Starting at ${SIZE_PRICES[v.size]?.price || "—"}</span>
+                           <span className="font-semibold">{v.make} {v.model} ({getSizeLabel(v.size)}) — Starting at ${getVehiclePrice(service, v.size)}</span>
                          </div>
                        ))}
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
