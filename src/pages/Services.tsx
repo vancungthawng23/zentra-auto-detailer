@@ -62,10 +62,10 @@ const packages = [
 ];
 
 const pricing = [
-  { size: "Coupe", startingAt: 140 },
-  { size: "Sedan", startingAt: 165 },
-  { size: "SUV/Truck", startingAt: 215 },
-  { size: "3rd Row", startingAt: 240 },
+  { size: "Coupe", interior: 105, exterior: 140, premium: 208 },
+  { size: "Sedan", interior: 115, exterior: 165, premium: 238 },
+  { size: "SUV/Truck", interior: 125, exterior: 215, premium: 289 },
+  { size: "3rd Row", interior: 145, exterior: 240, premium: 327 },
 ];
 
 const Services = () => (
