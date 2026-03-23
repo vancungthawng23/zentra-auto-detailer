@@ -38,6 +38,10 @@ export const getVehiclePrice = (service: string, size: string): number => {
   return SERVICE_PRICES[service]?.[size]?.price || 0;
 };
 
+export const getOriginalPrice = (size: string): number => {
+  return (INTERIOR_PRICES[size]?.price || 0) + (EXTERIOR_PRICES[size]?.price || 0);
+};
+
 export const getSizeLabel = (size: string): string => {
   return INTERIOR_PRICES[size]?.label || size;
 };

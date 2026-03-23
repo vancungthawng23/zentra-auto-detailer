@@ -3,7 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
 import { vehicleMakes, vehicleMakesModels } from "@/data/vehicleData";
-import { SERVICE_PRICES } from "@/data/pricingData";
+import { SERVICE_PRICES, getOriginalPrice } from "@/data/pricingData";
 
 export interface VehicleEntry {
   make: string;
@@ -87,11 +87,23 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
             <Select value={v.size} onValueChange={(val) => updateVehicle(i, "size", val)}>
               <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
               <SelectContent>
-                {Object.entries(prices).map(([key, { label, price }]) => (
-                  <SelectItem key={key} value={key}>
-                    {label} — Starting at ${price}
-                  </SelectItem>
-                ))}
+                {Object.entries(prices).map(([key, { label, price }]) => {
+                  const isPremium = service === "premium";
+                  const originalPrice = isPremium ? getOriginalPrice(key) : null;
+                  return (
+                    <SelectItem key={key} value={key}>
+                      <span className="flex items-center gap-2">
+                        {label} —{" "}
+                        {isPremium && originalPrice && (
+                          <span className="line-through text-muted-foreground">${originalPrice}</span>
+                        )}
+                        <span className={isPremium ? "text-primary font-semibold" : ""}>
+                          Starting at ${price}
+                        </span>
+                      </span>
+                    </SelectItem>
+                  );
+                })}
               </SelectContent>
             </Select>
           </div>
