@@ -96,13 +96,13 @@ const Index = () => {
       </section>
 
       {/* Marquee */}
-      <div className="bg-primary py-3 overflow-hidden">
+      <div className="bg-gradient-to-r from-foreground via-foreground/95 to-foreground py-3.5 overflow-hidden border-y border-background/5">
         <div className="animate-marquee whitespace-nowrap flex">
           {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i} className="mx-8 text-primary-foreground font-semibold text-sm tracking-widest uppercase flex items-center gap-2">
-              <Sparkles className="h-4 w-4" /> Professional Detailing
-              <span className="mx-4">•</span> Any Car
-              <span className="mx-4">•</span> Experience The Difference
+            <span key={i} className="mx-10 text-background/70 font-medium text-xs tracking-[0.25em] uppercase flex items-center gap-3">
+              <span className="w-1 h-1 rounded-full bg-primary" /> Professional Detailing
+              <span className="w-1 h-1 rounded-full bg-background/30" /> Any Vehicle
+              <span className="w-1 h-1 rounded-full bg-primary" /> Experience The Difference
             </span>
           ))}
         </div>
