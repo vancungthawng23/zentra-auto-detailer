@@ -44,7 +44,7 @@ const packages = [
     ],
   },
   {
-    title: "Premium Detail",
+    title: "Zentra Premium Detail",
     time: "2.5 – 3 hours",
     image: premiumImage,
     highlight: true,
