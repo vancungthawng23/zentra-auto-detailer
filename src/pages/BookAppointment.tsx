@@ -398,12 +398,6 @@ const BookAppointment = () => {
                         <span className="font-bold text-xl text-primary">Starting at ${Math.round(finalPrice)}</span>
                       </div>
                     </div>
-
-                    {appliedPromo && (
-                      <div className="mt-4 p-4 rounded-xl bg-primary/10 border border-primary/20 text-center">
-                        <p className="text-primary font-bold text-sm">🎉 {appliedPromo.discount}% discount will be applied when service is completed</p>
-                      </div>
-                    )}
                   </div>
                 )}
 
