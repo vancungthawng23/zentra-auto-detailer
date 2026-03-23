@@ -14,6 +14,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
+import { SERVICE_PRICES, getVehiclePrice, getSizeLabel } from "@/data/pricingData";
+import { Sparkles } from "lucide-react";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
 
@@ -26,17 +28,29 @@ const VALID_PROMO_CODES: Record<string, number> = {
 };
 
 const services = [
-  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs" },
-  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs" },
-  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs" },
+  {
+    id: "interior",
+    name: "Interior Detail",
+    time: "1.5 – 2 hrs",
+    description: "Full vacuum, deep clean, leather conditioning & more",
+    startingAt: 105,
+  },
+  {
+    id: "exterior",
+    name: "Exterior Detail",
+    time: "1.5 – 2 hrs",
+    description: "Hand wash, clay bar, polish, wax/sealant & more",
+    startingAt: 140,
+  },
+  {
+    id: "premium",
+    name: "Premium Detail",
+    time: "2.5 – 3 hrs",
+    description: "Interior + Exterior combined — save 15%",
+    startingAt: 208,
+    badge: "Best Value",
+  },
 ];
-
-const SIZE_PRICES: Record<string, { label: string; price: number }> = {
-  coupe: { label: "Coupe", price: 140 },
-  sedan: { label: "Sedan", price: 165 },
-  suv_truck: { label: "SUV/Truck", price: 215 },
-  "3rd_row": { label: "3rd Row", price: 240 },
-};
 
 const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
 
