@@ -56,7 +56,13 @@ const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:
 
 const BookAppointment = () => {
   const { toast } = useToast();
+  const formTopRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
+
+  const goToStep = (newStep: number) => {
+    setStep(newStep);
+    setTimeout(() => formTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  };
   const [service, setService] = useState("");
   const [date, setDate] = useState<Date>();
   const [time, setTime] = useState("");
