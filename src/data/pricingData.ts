@@ -21,7 +21,7 @@ const EXTERIOR_PRICES: Record<string, SizePrice> = {
 const PREMIUM_PRICES: Record<string, SizePrice> = Object.keys(INTERIOR_PRICES).reduce(
   (acc, key) => {
     const combined = INTERIOR_PRICES[key].price + EXTERIOR_PRICES[key].price;
-    const discounted = Math.round(combined * 0.85);
+    const discounted = Math.round(combined * 0.95);
     acc[key] = { label: INTERIOR_PRICES[key].label, price: discounted };
     return acc;
   },
