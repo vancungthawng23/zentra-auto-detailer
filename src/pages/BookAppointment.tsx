@@ -14,7 +14,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
-import { SERVICE_PRICES, getVehiclePrice, getSizeLabel } from "@/data/pricingData";
+import { SERVICE_PRICES, getVehiclePrice, getSizeLabel, getOriginalPrice } from "@/data/pricingData";
 import { Sparkles } from "lucide-react";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
