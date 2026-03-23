@@ -176,7 +176,7 @@ const BookAppointment = () => {
   return (
     <section className="py-20">
       <div className="container max-w-2xl">
-        <div className="text-center mb-10">
+        <div ref={formTopRef} className="text-center mb-10">
           <p className="text-primary font-semibold uppercase tracking-wide text-sm mb-2">Schedule Your Detail</p>
           <h1 className="text-3xl md:text-5xl font-display font-bold">Book Appointment</h1>
         </div>
