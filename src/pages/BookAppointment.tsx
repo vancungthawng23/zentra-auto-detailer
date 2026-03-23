@@ -338,23 +338,8 @@ const BookAppointment = () => {
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
                        
-                       {/* Pricing summary */}
-                       <div className="pt-3 mt-2">
-                         {service === "premium" && (
-                           <div className="flex justify-between py-1 text-muted-foreground">
-                             <span>Original Total</span>
-                             <span className="line-through">${vehicles.reduce((sum, v) => sum + getOriginalPrice(v.size), 0)}</span>
-                           </div>
-                         )}
-                         <div className="flex justify-between py-2">
-                           <span className="font-semibold">Estimated Total {service === "premium" ? "(15% off)" : ""}</span>
-                           <span className="font-bold text-lg text-primary">Starting at ${basePrice}</span>
-                         </div>
-                       </div>
-                    </div>
-
                     {/* Promo Code Section */}
-                    <div className="mt-6 p-4 rounded-xl border-2 border-dashed border-primary/30 bg-accent/30">
+                    <div className="mt-4 p-4 rounded-xl border-2 border-dashed border-primary/30 bg-accent/30">
                       <div className="flex items-center gap-2 mb-3">
                         <Tag className="h-4 w-4 text-primary" />
                         <span className="text-sm font-semibold">Have a promo code?</span>
@@ -387,7 +372,32 @@ const BookAppointment = () => {
                       {promoError && <p className="text-destructive text-xs mt-2">{promoError}</p>}
                     </div>
 
-                    {/* Discount confirmation */}
+                    {/* Pricing summary — after promo */}
+                    <div className="pt-4 mt-2 space-y-1">
+                      {service === "premium" && (
+                        <div className="flex justify-between py-1 text-muted-foreground text-sm">
+                          <span>Original Total (Int. + Ext.)</span>
+                          <span className="line-through">${vehicles.reduce((sum, v) => sum + getOriginalPrice(v.size), 0)}</span>
+                        </div>
+                      )}
+                      {(appliedPromo || service === "premium") && (
+                        <div className="flex justify-between py-1 text-sm">
+                          <span className="text-muted-foreground">Subtotal {service === "premium" ? "(15% bundle discount)" : ""}</span>
+                          <span className={appliedPromo ? "line-through text-muted-foreground" : "font-semibold"}>${basePrice}</span>
+                        </div>
+                      )}
+                      {appliedPromo && (
+                        <div className="flex justify-between py-1 text-sm text-primary">
+                          <span>Promo ({appliedPromo.code} – {appliedPromo.discount}% off)</span>
+                          <span>-${Math.round(discountAmount)}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between py-2 border-t border-border mt-2">
+                        <span className="font-bold">Estimated Total</span>
+                        <span className="font-bold text-xl text-primary">Starting at ${Math.round(finalPrice)}</span>
+                      </div>
+                    </div>
+
                     {appliedPromo && (
                       <div className="mt-4 p-4 rounded-xl bg-primary/10 border border-primary/20 text-center">
                         <p className="text-primary font-bold text-sm">🎉 {appliedPromo.discount}% discount will be applied when service is completed</p>
