@@ -76,7 +76,7 @@ const BookAppointment = () => {
     if (step === 0) return !!service;
     if (step === 1) return !!date && !!time;
     if (step === 2) return vehicles.every(v => !!v.make && !!v.model && !!v.size);
-    if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address;
+    if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address && agreedToTerms;
     return true;
   };
 
