@@ -316,12 +316,23 @@ const BookAppointment = () => {
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{selectedService?.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
-                       {vehicles.map((v, i) => (
-                         <div key={i} className="flex justify-between py-2 border-b">
-                           <span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span>
-                           <span className="font-semibold">{v.make} {v.model} ({getSizeLabel(v.size)}) — Starting at ${getVehiclePrice(service, v.size)}</span>
-                         </div>
-                       ))}
+                       {vehicles.map((v, i) => {
+                         const isPremium = service === "premium";
+                         const vPrice = getVehiclePrice(service, v.size);
+                         const origPrice = isPremium ? getOriginalPrice(v.size) : null;
+                         return (
+                           <div key={i} className="flex justify-between py-2 border-b">
+                             <span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span>
+                             <span className="font-semibold">
+                               {v.make} {v.model} ({getSizeLabel(v.size)}) —{" "}
+                               {isPremium && origPrice && (
+                                 <span className="line-through text-muted-foreground font-normal">${origPrice}</span>
+                               )}{" "}
+                               ${vPrice}
+                             </span>
+                           </div>
+                         );
+                       })}
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
@@ -329,9 +340,15 @@ const BookAppointment = () => {
                        
                        {/* Pricing summary */}
                        <div className="pt-3 mt-2">
+                         {service === "premium" && (
+                           <div className="flex justify-between py-1 text-muted-foreground">
+                             <span>Original Total</span>
+                             <span className="line-through">${vehicles.reduce((sum, v) => sum + getOriginalPrice(v.size), 0)}</span>
+                           </div>
+                         )}
                          <div className="flex justify-between py-2">
-                           <span className="font-semibold">Estimated Total</span>
-                           <span className="font-bold text-lg">Starting at ${basePrice}</span>
+                           <span className="font-semibold">Estimated Total {service === "premium" ? "(15% off)" : ""}</span>
+                           <span className="font-bold text-lg text-primary">Starting at ${basePrice}</span>
                          </div>
                        </div>
                     </div>
