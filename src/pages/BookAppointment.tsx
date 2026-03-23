@@ -105,7 +105,7 @@ const BookAppointment = () => {
         status: "pending",
         promo_code: appliedPromo?.code || null,
         discount_percent: appliedPromo?.discount || 0,
-        price: appliedPromo ? (selectedService?.price || 0) * (1 - appliedPromo.discount / 100) : (selectedService?.price || 0),
+        price: (() => { const vPrice = SIZE_PRICES[v.size]?.price || 0; return appliedPromo ? vPrice * (1 - appliedPromo.discount / 100) : vPrice; })(),
       } as any));
 
       const { error } = await supabase.from("bookings").insert(bookings);
