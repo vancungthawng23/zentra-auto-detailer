@@ -119,7 +119,7 @@ const Services = () => (
       <div className="container max-w-4xl">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">Pricing</h2>
-          <p className="text-muted-foreground text-sm mb-1">Starting prices by vehicle size. Premium = Interior + Exterior at 5% off.</p>
+          <p className="text-muted-foreground text-sm mb-1">Starting prices by vehicle size. Premium = Interior + Exterior at 15% off.</p>
           <div className="w-12 h-1 bg-primary rounded mb-8" />
 
           {/* Table header */}
