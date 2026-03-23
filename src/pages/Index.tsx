@@ -9,6 +9,8 @@ import interiorImage from "@/assets/interior-detail.jpg";
 import exteriorImage from "@/assets/exterior-detail.jpg";
 import premiumImage from "@/assets/premium-detail.jpg";
 import ctaImage from "@/assets/cta-detailing.jpg";
+import zentraServiceImage from "@/assets/zentra-service.jpg";
+import { Star } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
