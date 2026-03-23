@@ -162,6 +162,65 @@ const Index = () => {
         </div>
       </section>
 
+      {/* The Zentra Difference */}
+      <section className="py-20">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            {/* Left: Timeline */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+              <div className="w-12 h-1 bg-primary rounded mb-6" />
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+                <span className="text-primary">The Zentra</span> Difference
+              </h2>
+              <p className="text-muted-foreground mb-10 max-w-md">
+                We pride ourselves on setting the industry standard for high-end auto detailing. Our commitment to excellence is reflected in every service we offer.
+              </p>
+
+              <div className="relative pl-10">
+                {/* Timeline line */}
+                <div className="absolute left-[14px] top-2 bottom-2 w-[2px] bg-border" />
+
+                <div className="space-y-10">
+                  {zentraDifference.map((item, i) => (
+                    <motion.div
+                      key={item.title}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true }}
+                      variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.5, delay: i * 0.12 } } }}
+                      className="relative"
+                    >
+                      {/* Diamond icon */}
+                      <div className="absolute -left-10 top-1 w-7 h-7 bg-accent rotate-45 flex items-center justify-center rounded-sm">
+                        <Star className="h-3.5 w-3.5 text-primary -rotate-45 fill-primary" />
+                      </div>
+                      <h3 className="text-lg font-display font-bold mb-2">{item.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: Image + Mobile Service */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.6, delay: 0.2 } } }} className="lg:mt-20">
+              <div className="rounded-xl overflow-hidden mb-6">
+                <img src={zentraServiceImage} alt="Zentra Auto Detailing mobile service" loading="lazy" width={1024} height={768} className="w-full h-auto object-cover" />
+              </div>
+              <h3 className="text-2xl md:text-3xl font-display font-bold text-primary mb-3">Mobile Service Available</h3>
+              <p className="text-muted-foreground mb-6">
+                Can't come to us? No problem! We bring the full detailing experience to your home, office, or wherever your vehicle is. Professional results, on your schedule.
+              </p>
+              <Button asChild variant="outline" className="group">
+                <Link to="/book">
+                  Schedule Your Appointment <ChevronRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-20">
         <div className="container">
