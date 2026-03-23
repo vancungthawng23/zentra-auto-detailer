@@ -87,11 +87,23 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
             <Select value={v.size} onValueChange={(val) => updateVehicle(i, "size", val)}>
               <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
               <SelectContent>
-                {Object.entries(prices).map(([key, { label, price }]) => (
-                  <SelectItem key={key} value={key}>
-                    {label} — Starting at ${price}
-                  </SelectItem>
-                ))}
+                {Object.entries(prices).map(([key, { label, price }]) => {
+                  const isPremium = service === "premium";
+                  const originalPrice = isPremium ? getOriginalPrice(key) : null;
+                  return (
+                    <SelectItem key={key} value={key}>
+                      <span className="flex items-center gap-2">
+                        {label} —{" "}
+                        {isPremium && originalPrice && (
+                          <span className="line-through text-muted-foreground">${originalPrice}</span>
+                        )}
+                        <span className={isPremium ? "text-primary font-semibold" : ""}>
+                          Starting at ${price}
+                        </span>
+                      </span>
+                    </SelectItem>
+                  );
+                })}
               </SelectContent>
             </Select>
           </div>
