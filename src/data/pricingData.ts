@@ -11,10 +11,10 @@ const INTERIOR_PRICES: Record<string, SizePrice> = {
 };
 
 const EXTERIOR_PRICES: Record<string, SizePrice> = {
-  coupe: { label: "Coupe", price: 140 },
-  sedan: { label: "Sedan", price: 165 },
-  suv_truck: { label: "SUV/Truck", price: 215 },
-  "3rd_row": { label: "3rd Row", price: 240 },
+  coupe: { label: "Coupe", price: 105 },
+  sedan: { label: "Sedan", price: 115 },
+  suv_truck: { label: "SUV/Truck", price: 125 },
+  "3rd_row": { label: "3rd Row", price: 145 },
 };
 
 // Premium = Interior + Exterior – 15%
