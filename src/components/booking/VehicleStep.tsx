@@ -3,7 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
 import { vehicleMakes, vehicleMakesModels } from "@/data/vehicleData";
-import { SERVICE_PRICES } from "@/data/pricingData";
+import { SERVICE_PRICES, getOriginalPrice } from "@/data/pricingData";
 
 export interface VehicleEntry {
   make: string;
