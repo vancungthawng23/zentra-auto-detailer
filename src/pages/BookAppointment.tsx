@@ -289,7 +289,7 @@ const BookAppointment = () => {
                          <ul className="list-disc pl-4 space-y-1">
                            <li>You authorize Zentra Auto Detailing to perform the selected detailing service on your vehicle at the specified location.</li>
                            <li>You understand that final pricing may vary based on vehicle condition and size, and will be confirmed before service begins.</li>
-                           <li>Cancellations must be made at least 24 hours in advance. Late cancellations may be subject to a fee.</li>
+                           <li>Cancellations must be made at least 24 hours in advance. Failure to cancel within 24 hours will be subject to a $25 cancellation fee.</li>
                            <li>Zentra Auto Detailing is not responsible for pre-existing damage, scratches, or mechanical issues with the vehicle.</li>
                            <li>You confirm that all information provided is accurate and that you are the owner or authorized representative of the vehicle.</li>
                            <li>Promo codes and discounts are subject to terms and conditions and may not be combined with other offers.</li>
