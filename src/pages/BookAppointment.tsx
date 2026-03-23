@@ -195,13 +195,30 @@ const BookAppointment = () => {
                   <div className="space-y-4">
                     <h2 className="text-xl font-display font-bold mb-4">Choose a Service</h2>
                     {services.map((s) => (
-                      <button key={s.id} onClick={() => setService(s.id)} className={cn("w-full text-left p-4 rounded-lg border-2 transition-all", service === s.id ? "border-primary bg-accent" : "border-border hover:border-primary/50")}>
-                        <div className="flex justify-between items-center">
+                      <button
+                        key={s.id}
+                        onClick={() => setService(s.id)}
+                        className={cn(
+                          "w-full text-left p-5 rounded-xl border-2 transition-all relative",
+                          service === s.id
+                            ? "border-primary bg-accent shadow-sm"
+                            : "border-border hover:border-primary/50"
+                        )}
+                      >
+                        {"badge" in s && s.badge && (
+                          <span className="absolute -top-2.5 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-0.5 rounded-full flex items-center gap-1">
+                            <Sparkles className="h-3 w-3" /> {s.badge}
+                          </span>
+                        )}
+                        <div className="flex justify-between items-start">
                           <div>
-                            <span className="font-semibold">{s.name}</span>
-                            <span className="text-xs text-muted-foreground ml-2">{s.time}</span>
+                            <span className="font-bold text-base">{s.name}</span>
+                            <p className="text-xs text-muted-foreground mt-1">{s.description}</p>
                           </div>
-                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{s.time}</span>
+                          <div className="text-right shrink-0 ml-4">
+                            <span className="text-sm font-bold">From ${s.startingAt}</span>
+                            <p className="text-[10px] text-muted-foreground">{s.time}</p>
+                          </div>
                         </div>
                       </button>
                     ))}
