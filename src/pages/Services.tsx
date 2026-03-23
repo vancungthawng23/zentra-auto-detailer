@@ -62,10 +62,10 @@ const packages = [
 ];
 
 const pricing = [
-  { size: "Coupe", startingAt: 140 },
-  { size: "Sedan", startingAt: 165 },
-  { size: "SUV/Truck", startingAt: 215 },
-  { size: "3rd Row", startingAt: 240 },
+  { size: "Coupe", interior: 105, exterior: 140, premium: 208 },
+  { size: "Sedan", interior: 115, exterior: 165, premium: 238 },
+  { size: "SUV/Truck", interior: 125, exterior: 215, premium: 289 },
+  { size: "3rd Row", interior: 145, exterior: 240, premium: 327 },
 ];
 
 const Services = () => (
@@ -116,26 +116,35 @@ const Services = () => (
 
     {/* Pricing Section */}
     <section className="py-20 bg-secondary">
-      <div className="container max-w-3xl">
+      <div className="container max-w-4xl">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">Pricing</h2>
+          <p className="text-muted-foreground text-sm mb-1">Starting prices by vehicle size. Premium = Interior + Exterior at 15% off.</p>
           <div className="w-12 h-1 bg-primary rounded mb-8" />
 
-          <div className="space-y-0">
-            {pricing.map((item, i) => (
-              <motion.div
-                key={item.size}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.4, delay: i * 0.1 } } }}
-                className="flex items-center justify-between py-4 border-b border-border"
-              >
-                <span className="text-primary font-bold text-base">{item.size}</span>
-                <span className="font-bold text-foreground">Starting at ${item.startingAt}</span>
-              </motion.div>
-            ))}
+          {/* Table header */}
+          <div className="grid grid-cols-4 gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground pb-3 border-b border-border">
+            <span>Vehicle Size</span>
+            <span className="text-center">Interior</span>
+            <span className="text-center">Exterior</span>
+            <span className="text-center text-primary">Premium</span>
           </div>
+
+          {pricing.map((item, i) => (
+            <motion.div
+              key={item.size}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.4, delay: i * 0.1 } } }}
+              className="grid grid-cols-4 gap-2 items-center py-4 border-b border-border text-sm"
+            >
+              <span className="font-bold text-foreground">{item.size}</span>
+              <span className="text-center">${item.interior}</span>
+              <span className="text-center">${item.exterior}</span>
+              <span className="text-center font-bold text-primary">${item.premium}</span>
+            </motion.div>
+          ))}
 
           <p className="text-sm text-muted-foreground mt-6">
             This is a mobile detail. Services will be conducted at YOUR location. Final pricing may vary based on vehicle condition.

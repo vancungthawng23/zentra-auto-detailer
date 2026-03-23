@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
 import { vehicleMakes, vehicleMakesModels } from "@/data/vehicleData";
+import { SERVICE_PRICES } from "@/data/pricingData";
 
 export interface VehicleEntry {
   make: string;
@@ -13,9 +14,10 @@ export interface VehicleEntry {
 interface VehicleStepProps {
   vehicles: VehicleEntry[];
   onChange: (vehicles: VehicleEntry[]) => void;
+  service: string;
 }
 
-const VehicleStep = ({ vehicles, onChange }: VehicleStepProps) => {
+const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
   const updateVehicle = (index: number, field: keyof VehicleEntry, value: string) => {
     const updated = [...vehicles];
     if (field === "make") {
@@ -33,6 +35,8 @@ const VehicleStep = ({ vehicles, onChange }: VehicleStepProps) => {
   const removeVehicle = (index: number) => {
     onChange(vehicles.filter((_, i) => i !== index));
   };
+
+  const prices = SERVICE_PRICES[service] || SERVICE_PRICES["interior"];
 
   return (
     <div className="space-y-6">
@@ -83,10 +87,11 @@ const VehicleStep = ({ vehicles, onChange }: VehicleStepProps) => {
             <Select value={v.size} onValueChange={(val) => updateVehicle(i, "size", val)}>
               <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="coupe">Coupe — Starting at $140</SelectItem>
-                <SelectItem value="sedan">Sedan — Starting at $165</SelectItem>
-                <SelectItem value="suv_truck">SUV / Truck — Starting at $215</SelectItem>
-                <SelectItem value="3rd_row">3rd Row — Starting at $240</SelectItem>
+                {Object.entries(prices).map(([key, { label, price }]) => (
+                  <SelectItem key={key} value={key}>
+                    {label} — Starting at ${price}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>

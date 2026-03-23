@@ -14,6 +14,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
+import { SERVICE_PRICES, getVehiclePrice, getSizeLabel } from "@/data/pricingData";
+import { Sparkles } from "lucide-react";
 
 const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
 
@@ -26,17 +28,29 @@ const VALID_PROMO_CODES: Record<string, number> = {
 };
 
 const services = [
-  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs" },
-  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs" },
-  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs" },
+  {
+    id: "interior",
+    name: "Interior Detail",
+    time: "1.5 – 2 hrs",
+    description: "Full vacuum, deep clean, leather conditioning & more",
+    startingAt: 105,
+  },
+  {
+    id: "exterior",
+    name: "Exterior Detail",
+    time: "1.5 – 2 hrs",
+    description: "Hand wash, clay bar, polish, wax/sealant & more",
+    startingAt: 140,
+  },
+  {
+    id: "premium",
+    name: "Premium Detail",
+    time: "2.5 – 3 hrs",
+    description: "Interior + Exterior combined — save 15%",
+    startingAt: 208,
+    badge: "Best Value",
+  },
 ];
-
-const SIZE_PRICES: Record<string, { label: string; price: number }> = {
-  coupe: { label: "Coupe", price: 140 },
-  sedan: { label: "Sedan", price: 165 },
-  suv_truck: { label: "SUV/Truck", price: 215 },
-  "3rd_row": { label: "3rd Row", price: 240 },
-};
 
 const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
 
@@ -56,7 +70,8 @@ const BookAppointment = () => {
   const [submitting, setSubmitting] = useState(false);
 
   const selectedService = services.find(s => s.id === service);
-  const basePrice = vehicles.reduce((sum, v) => sum + (SIZE_PRICES[v.size]?.price || 0), 0);
+  const prices = SERVICE_PRICES[service] || SERVICE_PRICES["interior"];
+  const basePrice = vehicles.reduce((sum, v) => sum + getVehiclePrice(service, v.size), 0);
   const discountAmount = appliedPromo ? (basePrice * appliedPromo.discount) / 100 : 0;
   const finalPrice = basePrice - discountAmount;
 
@@ -105,7 +120,7 @@ const BookAppointment = () => {
         status: "pending",
         promo_code: appliedPromo?.code || null,
         discount_percent: appliedPromo?.discount || 0,
-        price: (() => { const vPrice = SIZE_PRICES[v.size]?.price || 0; return appliedPromo ? vPrice * (1 - appliedPromo.discount / 100) : vPrice; })(),
+        price: (() => { const vPrice = getVehiclePrice(service, v.size); return appliedPromo ? vPrice * (1 - appliedPromo.discount / 100) : vPrice; })(),
       } as any));
 
       const { error } = await supabase.from("bookings").insert(bookings);
@@ -180,13 +195,30 @@ const BookAppointment = () => {
                   <div className="space-y-4">
                     <h2 className="text-xl font-display font-bold mb-4">Choose a Service</h2>
                     {services.map((s) => (
-                      <button key={s.id} onClick={() => setService(s.id)} className={cn("w-full text-left p-4 rounded-lg border-2 transition-all", service === s.id ? "border-primary bg-accent" : "border-border hover:border-primary/50")}>
-                        <div className="flex justify-between items-center">
+                      <button
+                        key={s.id}
+                        onClick={() => setService(s.id)}
+                        className={cn(
+                          "w-full text-left p-5 rounded-xl border-2 transition-all relative",
+                          service === s.id
+                            ? "border-primary bg-accent shadow-sm"
+                            : "border-border hover:border-primary/50"
+                        )}
+                      >
+                        {"badge" in s && s.badge && (
+                          <span className="absolute -top-2.5 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-0.5 rounded-full flex items-center gap-1">
+                            <Sparkles className="h-3 w-3" /> {s.badge}
+                          </span>
+                        )}
+                        <div className="flex justify-between items-start">
                           <div>
-                            <span className="font-semibold">{s.name}</span>
-                            <span className="text-xs text-muted-foreground ml-2">{s.time}</span>
+                            <span className="font-bold text-base">{s.name}</span>
+                            <p className="text-xs text-muted-foreground mt-1">{s.description}</p>
                           </div>
-                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{s.time}</span>
+                          <div className="text-right shrink-0 ml-4">
+                            <span className="text-sm font-bold">From ${s.startingAt}</span>
+                            <p className="text-[10px] text-muted-foreground">{s.time}</p>
+                          </div>
                         </div>
                       </button>
                     ))}
@@ -224,7 +256,7 @@ const BookAppointment = () => {
                 )}
 
                 {step === 2 && (
-                  <VehicleStep vehicles={vehicles} onChange={setVehicles} />
+                  <VehicleStep vehicles={vehicles} onChange={setVehicles} service={service} />
                 )}
 
                 {step === 3 && (
@@ -287,7 +319,7 @@ const BookAppointment = () => {
                        {vehicles.map((v, i) => (
                          <div key={i} className="flex justify-between py-2 border-b">
                            <span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span>
-                           <span className="font-semibold">{v.make} {v.model} ({SIZE_PRICES[v.size]?.label || v.size}) — Starting at ${SIZE_PRICES[v.size]?.price || "—"}</span>
+                           <span className="font-semibold">{v.make} {v.model} ({getSizeLabel(v.size)}) — Starting at ${getVehiclePrice(service, v.size)}</span>
                          </div>
                        ))}
                        <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
