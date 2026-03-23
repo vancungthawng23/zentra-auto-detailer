@@ -142,7 +142,10 @@ const Services = () => (
               <span className="font-bold text-foreground">{item.size}</span>
               <span className="text-center">${item.interior}</span>
               <span className="text-center">${item.exterior}</span>
-              <span className="text-center font-bold text-primary">${item.premium}</span>
+              <span className="text-center font-bold text-primary flex flex-col items-center">
+                <span className="line-through text-muted-foreground text-xs font-normal">${item.original}</span>
+                <span>${item.premium}</span>
+              </span>
             </motion.div>
           ))}
 
