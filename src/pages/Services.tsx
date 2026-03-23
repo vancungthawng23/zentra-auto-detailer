@@ -106,6 +106,37 @@ const Services = () => (
         </div>
       </div>
     </section>
+
+    {/* Pricing Section */}
+    <section className="py-20 bg-secondary">
+      <div className="container max-w-3xl">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">Pricing</h2>
+          <div className="w-12 h-1 bg-primary rounded mb-8" />
+
+          <div className="space-y-0">
+            {pricing.map((item, i) => (
+              <motion.div
+                key={item.size}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.4, delay: i * 0.1 } } }}
+                className="flex items-center justify-between py-4 border-b border-border"
+              >
+                <span className="text-primary font-bold text-base">{item.size}</span>
+                <span className="font-bold text-foreground">Starting at ${item.startingAt}</span>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="text-sm text-muted-foreground mt-6">
+            This is a mobile detail. Services will be conducted at YOUR location. Final pricing may vary based on vehicle condition.
+          </p>
+          <div className="w-12 h-1 bg-primary rounded mt-6" />
+        </motion.div>
+      </div>
+    </section>
   </>
 );
 
