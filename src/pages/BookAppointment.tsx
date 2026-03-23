@@ -239,7 +239,7 @@ const BookAppointment = () => {
                 )}
 
                 {step === 2 && (
-                  <VehicleStep vehicles={vehicles} onChange={setVehicles} />
+                  <VehicleStep vehicles={vehicles} onChange={setVehicles} service={service} />
                 )}
 
                 {step === 3 && (
