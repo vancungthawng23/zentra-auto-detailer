@@ -26,10 +26,17 @@ const VALID_PROMO_CODES: Record<string, number> = {
 };
 
 const services = [
-  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs", price: 150 },
-  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs", price: 150 },
-  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs", price: 250 },
+  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs" },
+  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs" },
+  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs" },
 ];
+
+const SIZE_PRICES: Record<string, { label: string; price: number }> = {
+  coupe: { label: "Coupe", price: 140 },
+  sedan: { label: "Sedan", price: 165 },
+  suv_truck: { label: "SUV/Truck", price: 215 },
+  "3rd_row": { label: "3rd Row", price: 240 },
+};
 
 const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
 
@@ -49,7 +56,7 @@ const BookAppointment = () => {
   const [submitting, setSubmitting] = useState(false);
 
   const selectedService = services.find(s => s.id === service);
-  const basePrice = selectedService ? selectedService.price * vehicles.length : 0;
+  const basePrice = vehicles.reduce((sum, v) => sum + (SIZE_PRICES[v.size]?.price || 0), 0);
   const discountAmount = appliedPromo ? (basePrice * appliedPromo.discount) / 100 : 0;
   const finalPrice = basePrice - discountAmount;
 
@@ -98,7 +105,7 @@ const BookAppointment = () => {
         status: "pending",
         promo_code: appliedPromo?.code || null,
         discount_percent: appliedPromo?.discount || 0,
-        price: appliedPromo ? (selectedService?.price || 0) * (1 - appliedPromo.discount / 100) : (selectedService?.price || 0),
+        price: (() => { const vPrice = SIZE_PRICES[v.size]?.price || 0; return appliedPromo ? vPrice * (1 - appliedPromo.discount / 100) : vPrice; })(),
       } as any));
 
       const { error } = await supabase.from("bookings").insert(bookings);
@@ -277,13 +284,24 @@ const BookAppointment = () => {
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{selectedService?.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
-                      {vehicles.map((v, i) => (
-                        <div key={i} className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span><span className="font-semibold">{v.make} {v.model} ({v.size})</span></div>
-                      ))}
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                       {vehicles.map((v, i) => (
+                         <div key={i} className="flex justify-between py-2 border-b">
+                           <span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span>
+                           <span className="font-semibold">{v.make} {v.model} ({SIZE_PRICES[v.size]?.label || v.size}) — Starting at ${SIZE_PRICES[v.size]?.price || "—"}</span>
+                         </div>
+                       ))}
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                       
+                       {/* Pricing summary */}
+                       <div className="pt-3 mt-2">
+                         <div className="flex justify-between py-2">
+                           <span className="font-semibold">Estimated Total</span>
+                           <span className="font-bold text-lg">Starting at ${basePrice}</span>
+                         </div>
+                       </div>
                     </div>
 
                     {/* Promo Code Section */}
