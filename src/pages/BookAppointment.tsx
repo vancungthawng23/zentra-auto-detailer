@@ -41,6 +41,7 @@ const BookAppointment = () => {
   const [time, setTime] = useState("");
   const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "" }]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [promoCode, setPromoCode] = useState("");
   const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
   const [promoError, setPromoError] = useState("");
