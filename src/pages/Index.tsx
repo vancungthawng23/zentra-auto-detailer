@@ -146,15 +146,15 @@ const Index = () => {
             <p className="text-primary font-semibold uppercase tracking-wide text-sm mb-2">Why Choose Us</p>
             <h2 className="text-3xl md:text-4xl font-display font-bold">The Zentra Difference</h2>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {trustPoints.map((tp, i) => (
               <motion.div key={tp.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { duration: 0.6, delay: i * 0.1 } } }}>
-                <Card className="text-center p-6 h-full">
-                  <div className="mx-auto w-12 h-12 bg-accent rounded-full flex items-center justify-center mb-4">
-                    <tp.icon className="h-6 w-6 text-primary" />
+                <Card className="text-center p-3 sm:p-6 h-full">
+                  <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 bg-accent rounded-full flex items-center justify-center mb-2 sm:mb-4">
+                    <tp.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                   </div>
-                  <h3 className="font-semibold mb-1">{tp.title}</h3>
-                  <p className="text-sm text-muted-foreground">{tp.desc}</p>
+                  <h3 className="font-semibold text-sm sm:text-base mb-0.5 sm:mb-1">{tp.title}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{tp.desc}</p>
                 </Card>
               </motion.div>
             ))}
