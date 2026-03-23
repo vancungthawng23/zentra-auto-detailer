@@ -284,13 +284,24 @@ const BookAppointment = () => {
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Service</span><span className="font-semibold">{selectedService?.name}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Date</span><span className="font-semibold">{date && format(date, "MMMM d, yyyy")}</span></div>
                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Time</span><span className="font-semibold">{time}</span></div>
-                      {vehicles.map((v, i) => (
-                        <div key={i} className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span><span className="font-semibold">{v.make} {v.model} ({v.size})</span></div>
-                      ))}
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
-                      <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                       {vehicles.map((v, i) => (
+                         <div key={i} className="flex justify-between py-2 border-b">
+                           <span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span>
+                           <span className="font-semibold">{v.make} {v.model} ({SIZE_PRICES[v.size]?.label || v.size}) — Starting at ${SIZE_PRICES[v.size]?.price || "—"}</span>
+                         </div>
+                       ))}
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Name</span><span className="font-semibold">{contact.name}</span></div>
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Phone</span><span className="font-semibold">{contact.phone}</span></div>
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Email</span><span className="font-semibold">{contact.email}</span></div>
+                       <div className="flex justify-between py-2 border-b"><span className="text-muted-foreground">Address</span><span className="font-semibold">{contact.address}</span></div>
+                       
+                       {/* Pricing summary */}
+                       <div className="pt-3 mt-2">
+                         <div className="flex justify-between py-2">
+                           <span className="font-semibold">Estimated Total</span>
+                           <span className="font-bold text-lg">Starting at ${basePrice}</span>
+                         </div>
+                       </div>
                     </div>
 
                     {/* Promo Code Section */}
