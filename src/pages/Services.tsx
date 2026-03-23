@@ -61,6 +61,13 @@ const packages = [
   },
 ];
 
+const pricing = [
+  { size: "Coupe", startingAt: 140 },
+  { size: "Sedan", startingAt: 165 },
+  { size: "SUV/Truck", startingAt: 215 },
+  { size: "3rd Row", startingAt: 240 },
+];
+
 const Services = () => (
   <>
     <section className="py-20">
