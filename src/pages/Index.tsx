@@ -55,12 +55,12 @@ const zentraDifference = [
     desc: "Immerse yourself in the lap of luxury with our interior detailing services. We meticulously clean and rejuvenate every inch of your vehicle's interior, leaving it in showroom-worthy condition.",
   },
   {
-    title: "Paint Correction & Protection",
-    desc: "Restore your vehicle's paint to a mirror-like finish. Our multi-step paint correction process removes swirl marks, scratches, and oxidation for a flawless result.",
+    title: "Glass Protection",
+    desc: "Protect your glass for years with our special glass protection treatment. Our product line will make water and debris fall right off, keeping your visibility crystal clear.",
   },
   {
-    title: "Ceramic Coating Prep",
-    desc: "Protect your vehicle's plastic, paint, rims, glass, and so much more with our ceramic coating preparation. When applied by a professional, your vehicle stays protected and looking brand new.",
+    title: "Engine Bay Detail",
+    desc: "A clean engine bay not only looks great but helps you spot potential issues early. We carefully degrease and detail every component for a showroom-quality finish under the hood.",
   },
 ];
 
