@@ -56,7 +56,7 @@ const BookAppointment = () => {
   const [submitting, setSubmitting] = useState(false);
 
   const selectedService = services.find(s => s.id === service);
-  const basePrice = selectedService ? selectedService.price * vehicles.length : 0;
+  const basePrice = vehicles.reduce((sum, v) => sum + (SIZE_PRICES[v.size]?.price || 0), 0);
   const discountAmount = appliedPromo ? (basePrice * appliedPromo.discount) / 100 : 0;
   const finalPrice = basePrice - discountAmount;
 
