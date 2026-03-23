@@ -26,10 +26,17 @@ const VALID_PROMO_CODES: Record<string, number> = {
 };
 
 const services = [
-  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs", price: 150 },
-  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs", price: 150 },
-  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs", price: 250 },
+  { id: "interior", name: "Interior Detail", time: "1.5 – 2 hrs" },
+  { id: "exterior", name: "Exterior Detail", time: "1.5 – 2 hrs" },
+  { id: "premium", name: "Premium Detail", time: "2.5 – 3 hrs" },
 ];
+
+const SIZE_PRICES: Record<string, { label: string; price: number }> = {
+  coupe: { label: "Coupe", price: 140 },
+  sedan: { label: "Sedan", price: 165 },
+  suv_truck: { label: "SUV/Truck", price: 215 },
+  "3rd_row": { label: "3rd Row", price: 240 },
+};
 
 const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
 

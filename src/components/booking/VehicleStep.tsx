@@ -83,10 +83,10 @@ const VehicleStep = ({ vehicles, onChange }: VehicleStepProps) => {
             <Select value={v.size} onValueChange={(val) => updateVehicle(i, "size", val)}>
               <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="sedan">Sedan / Coupe</SelectItem>
-                <SelectItem value="suv">SUV / Crossover</SelectItem>
-                <SelectItem value="truck">Truck</SelectItem>
-                <SelectItem value="van">Van / Minivan</SelectItem>
+                <SelectItem value="coupe">Coupe — Starting at $140</SelectItem>
+                <SelectItem value="sedan">Sedan — Starting at $165</SelectItem>
+                <SelectItem value="suv_truck">SUV / Truck — Starting at $215</SelectItem>
+                <SelectItem value="3rd_row">3rd Row — Starting at $240</SelectItem>
               </SelectContent>
             </Select>
           </div>
