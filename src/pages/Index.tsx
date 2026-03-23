@@ -45,6 +45,25 @@ const trustPoints = [
   { icon: Shield, title: "Quality Guaranteed", desc: "100% satisfaction on every detail" },
 ];
 
+const zentraDifference = [
+  {
+    title: "Thorough Exterior Detailing",
+    desc: "Our exterior detailing services are tailored to enhance the aesthetic appeal of your vehicle. From flawless hand wash and clay bar treatment, to complete tire & wheel care, we bring out the true beauty of your automobile.",
+  },
+  {
+    title: "Professional Interior Detailing",
+    desc: "Immerse yourself in the lap of luxury with our interior detailing services. We meticulously clean and rejuvenate every inch of your vehicle's interior, leaving it in showroom-worthy condition.",
+  },
+  {
+    title: "Paint Correction & Protection",
+    desc: "Restore your vehicle's paint to a mirror-like finish. Our multi-step paint correction process removes swirl marks, scratches, and oxidation for a flawless result.",
+  },
+  {
+    title: "Ceramic Coating Prep",
+    desc: "Protect your vehicle's plastic, paint, rims, glass, and so much more with our ceramic coating preparation. When applied by a professional, your vehicle stays protected and looking brand new.",
+  },
+];
+
 const Index = () => {
   return (
     <>
