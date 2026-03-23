@@ -408,11 +408,11 @@ const BookAppointment = () => {
                 )}
 
                 <div className="flex justify-between mt-8">
-                  <Button variant="outline" onClick={() => setStep(step - 1)} disabled={step === 0}>
+                  <Button variant="outline" onClick={() => goToStep(step - 1)} disabled={step === 0}>
                     <ChevronLeft className="mr-1 h-4 w-4" /> Back
                   </Button>
                   {step < 4 ? (
-                    <Button onClick={() => setStep(step + 1)} disabled={!canNext()}>
+                    <Button onClick={() => goToStep(step + 1)} disabled={!canNext()}>
                       Next <ChevronRight className="ml-1 h-4 w-4" />
                     </Button>
                   ) : (
