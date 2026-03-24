@@ -99,11 +99,14 @@ const Contact = () => {
 
               <h4 className="font-semibold pt-2">Follow Us</h4>
               <div className="flex gap-4">
-                <a href="https://www.instagram.com/zentraautodetailing" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-accent flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
+                <a href="https://www.instagram.com/zentra_detailing?igsh=MWJ3c3lxNHViY3BwZg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-accent flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
                   <Instagram className="h-5 w-5" />
                 </a>
-                <a href="https://www.facebook.com/zentraautodetailing" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-accent flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
+                <a href="https://www.facebook.com/profile.php?id=61576691660259" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-accent flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
                   <Facebook className="h-5 w-5" />
+                </a>
+                <a href="https://www.tiktok.com/@zentra_detailing" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-accent flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.26 8.26 0 004.76 1.5V7.12a4.83 4.83 0 01-1-.43z"/></svg>
                 </a>
               </div>
             </div>
