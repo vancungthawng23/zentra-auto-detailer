@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import zentraLogo from "@/assets/zentra-logo.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -31,6 +32,7 @@ const Contact = () => {
     <section className="py-20">
       <div className="container">
         <motion.div initial="hidden" animate="visible" variants={fadeUp} className="text-center mb-14">
+          <img src={zentraLogo} alt="Zentra Auto Detailing Logo" className="w-24 h-24 mx-auto mb-4 rounded-full object-cover" />
           <p className="text-primary font-semibold uppercase tracking-wide text-sm mb-2">Get In Touch</p>
           <h1 className="text-3xl md:text-5xl font-display font-bold mb-4">Contact Us</h1>
           <p className="text-muted-foreground max-w-lg mx-auto">
