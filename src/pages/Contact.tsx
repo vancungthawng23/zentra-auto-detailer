@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import zentraLogo from "@/assets/zentra-logo.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
