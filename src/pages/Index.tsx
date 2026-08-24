@@ -47,7 +47,7 @@ const trustPoints = [
 const zentraDifference = [
   {
     title: "Thorough Exterior Detailing",
-    desc: "Our exterior detailing services are tailored to enhance the aesthetic appeal of your vehicle. From flawless hand wash and clay bar treatment, to complete tire & wheel care, we bring out the true beauty of your automobile.",
+    desc: "Our exterior detailing services are tailored to enhance the aesthetic appeal of your vehicle. From a flawless hand wash to complete tire & wheel care, we bring out the true beauty of your automobile.",
   },
   {
     title: "Professional Interior Detailing",
