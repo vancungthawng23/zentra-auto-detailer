@@ -25,7 +25,7 @@ const services = [
   },
   {
     title: "Exterior Detail",
-    description: "Hand wash, wax/sealant. Tire & wheel cleaning, trim restoration, glass treatment.",
+    description: "Hand wash, tire & wheel cleaning, trim restoration, glass treatment.",
     image: exteriorImage,
     time: "1 – 1.5 hrs",
   },

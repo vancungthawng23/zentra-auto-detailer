@@ -39,7 +39,7 @@ const services = [
     id: "exterior",
     name: "Exterior Detail",
     time: "1 – 1.5 hrs",
-    description: "Hand wash, wax/sealant, tire & wheel care & more",
+    description: "Hand wash, tire & wheel care & more",
     startingAt: 80,
   },
   {
