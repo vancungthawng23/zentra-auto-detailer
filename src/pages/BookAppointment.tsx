@@ -66,7 +66,7 @@ const BookAppointment = () => {
   const [service, setService] = useState("");
   const [date, setDate] = useState<Date>();
   const [time, setTime] = useState("");
-  const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "" }]);
+  const [vehicles, setVehicles] = useState<VehicleEntry[]>([{ make: "", model: "", size: "", year: "" }]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", address: "" });
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [promoCode, setPromoCode] = useState("");
@@ -103,7 +103,7 @@ const BookAppointment = () => {
   const canNext = () => {
     if (step === 0) return !!service;
     if (step === 1) return !!date && !!time;
-    if (step === 2) return vehicles.every(v => !!v.make && !!v.model && !!v.size);
+    if (step === 2) return vehicles.every(v => !!v.year && !!v.make && !!v.model && !!v.size);
     if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address && agreedToTerms;
     return true;
   };
@@ -116,6 +116,7 @@ const BookAppointment = () => {
         service: selectedService?.name || service,
         booking_date: format(date, "yyyy-MM-dd"),
         booking_time: time,
+        vehicle_year: v.year,
         vehicle_make: v.make,
         vehicle_model: v.model,
         vehicle_size: v.size,
@@ -157,7 +158,7 @@ const BookAppointment = () => {
                 <p><span className="font-semibold">Date:</span> {date && format(date, "MMMM d, yyyy")}</p>
                 <p><span className="font-semibold">Time:</span> {time}</p>
                 {vehicles.map((v, i) => (
-                  <p key={i}><span className="font-semibold">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}:</span> {v.make} {v.model} ({v.size})</p>
+                  <p key={i}><span className="font-semibold">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}:</span> {v.year} {v.make} {v.model} ({v.size})</p>
                 ))}
                 <p><span className="font-semibold">Address:</span> {contact.address}</p>
                 {appliedPromo && (
@@ -329,8 +330,8 @@ const BookAppointment = () => {
                          return (
                            <div key={i} className="flex justify-between py-2 border-b">
                              <span className="text-muted-foreground">Vehicle{vehicles.length > 1 ? ` ${i + 1}` : ""}</span>
-                             <span className="font-semibold">
-                               {v.make} {v.model} ({getSizeLabel(v.size)}) —{" "}
+                              <span className="font-semibold">
+                                {v.year} {v.make} {v.model} ({getSizeLabel(v.size)}) —{" "}
                                {isPremium && origPrice && (
                                  <span className="line-through text-muted-foreground font-normal">${origPrice}</span>
                                )}{" "}
