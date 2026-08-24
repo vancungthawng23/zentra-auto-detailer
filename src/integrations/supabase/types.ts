@@ -33,6 +33,7 @@ export type Database = {
           vehicle_make: string
           vehicle_model: string
           vehicle_size: string
+          vehicle_year: string | null
         }
         Insert: {
           booking_date: string
@@ -52,6 +53,7 @@ export type Database = {
           vehicle_make: string
           vehicle_model: string
           vehicle_size: string
+          vehicle_year?: string | null
         }
         Update: {
           booking_date?: string
@@ -71,6 +73,7 @@ export type Database = {
           vehicle_make?: string
           vehicle_model?: string
           vehicle_size?: string
+          vehicle_year?: string | null
         }
         Relationships: []
       }
