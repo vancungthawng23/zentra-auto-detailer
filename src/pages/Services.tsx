@@ -52,7 +52,6 @@ const packages = [
       "Everything in Interior + Exterior",
       "Multi-step paint correction",
       "Ceramic coating prep",
-      "Engine bay detail",
       "Headlight restoration",
       "Exhaust tip polishing",
       "Detailed wheel barrel cleaning",

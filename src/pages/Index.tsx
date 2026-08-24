@@ -58,8 +58,8 @@ const zentraDifference = [
     desc: "Protect your glass for years with our special glass protection treatment. Our product line will make water and debris fall right off, keeping your visibility crystal clear.",
   },
   {
-    title: "Engine Bay Detail",
-    desc: "A clean engine bay not only looks great but helps you spot potential issues early. We carefully degrease and detail every component for a showroom-quality finish under the hood.",
+    title: "Headlight Restoration",
+    desc: "Restore clarity to foggy, oxidized headlights for improved visibility and a refreshed look. Our restoration process brings back that like-new shine and helps your lights perform their best.",
   },
 ];
 
