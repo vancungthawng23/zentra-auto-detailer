@@ -15,7 +15,7 @@ const fadeUp = {
 const packages = [
   {
     title: "Interior Detail",
-    time: "1.5 – 2 hours",
+    time: "1 – 1.5 hours",
     image: interiorImage,
     features: [
       "Full vacuum (seats, carpets, trunk)",
@@ -30,7 +30,7 @@ const packages = [
   },
   {
     title: "Exterior Detail",
-    time: "1.5 – 2 hours",
+    time: "1 – 1.5 hours",
     image: exteriorImage,
     features: [
       "Hand wash & dry",
@@ -45,7 +45,7 @@ const packages = [
   },
   {
     title: "Zentra Premium Detail",
-    time: "2.5 – 3 hours",
+    time: "1.5 – 3 hours",
     image: premiumImage,
     highlight: true,
     features: [

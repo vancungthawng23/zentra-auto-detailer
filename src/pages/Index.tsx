@@ -21,19 +21,19 @@ const services = [
     title: "Interior Detail",
     description: "Deep clean seats, carpets, dashboard, door panels & more. Stain removal, conditioning, and air freshening.",
     image: interiorImage,
-    time: "1.5 – 2 hrs",
+    time: "1 – 1.5 hrs",
   },
   {
     title: "Exterior Detail",
     description: "Hand wash, clay bar, polish, wax/sealant. Tire & wheel cleaning, trim restoration, glass treatment.",
     image: exteriorImage,
-    time: "1.5 – 2 hrs",
+    time: "1 – 1.5 hrs",
   },
   {
     title: "Zentra Premium Detail",
-    description: "Complete interior + exterior package. Paint correction, ceramic coating prep, engine bay detail, and more.",
+    description: "Complete interior + exterior package. Paint correction, ceramic coating prep, and more.",
     image: premiumImage,
-    time: "2.5 – 3 hrs",
+    time: "1.5 – 3 hrs",
   },
 ];
 
