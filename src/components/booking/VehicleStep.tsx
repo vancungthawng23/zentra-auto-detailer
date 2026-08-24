@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { vehicleMakes, vehicleMakesModels } from "@/data/vehicleData";
+import { vehicleMakes, vehicleMakesModels, detectVehicleSize } from "@/data/vehicleData";
 import { SERVICE_PRICES, getOriginalPrice } from "@/data/pricingData";
 
 export interface VehicleEntry {
@@ -24,7 +24,9 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
   const updateVehicle = (index: number, field: keyof VehicleEntry, value: string) => {
     const updated = [...vehicles];
     if (field === "make") {
-      updated[index] = { make: value, model: "", size: updated[index].size, year: updated[index].year };
+      updated[index] = { make: value, model: "", size: "", year: updated[index].year };
+    } else if (field === "model") {
+      updated[index] = { ...updated[index], model: value, size: detectVehicleSize(updated[index].make, value) };
     } else {
       updated[index] = { ...updated[index], [field]: value };
     }
@@ -40,10 +42,14 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
   };
 
   const prices = SERVICE_PRICES[service] || SERVICE_PRICES["interior"];
+  const showPrices = !!service;
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-display font-bold">Vehicle Info</h2>
+      <div>
+        <h2 className="text-xl font-display font-bold">Vehicle Info</h2>
+        <p className="text-sm text-muted-foreground mt-1">Tell us about your vehicle — we'll figure out the size category for you.</p>
+      </div>
 
       {vehicles.map((v, i) => (
         <div key={i} className="space-y-4 p-4 rounded-lg border border-border relative">
@@ -97,7 +103,7 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
           </div>
 
           <div className="space-y-2">
-            <Label>Vehicle Size</Label>
+            <Label>Vehicle Size {v.size && <span className="text-xs font-normal text-primary ml-1">Auto-detected — change if needed</span>}</Label>
             <Select value={v.size} onValueChange={(val) => updateVehicle(i, "size", val)}>
               <SelectTrigger><SelectValue placeholder="Select size" /></SelectTrigger>
               <SelectContent>
@@ -107,13 +113,18 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
                   return (
                     <SelectItem key={key} value={key}>
                       <span className="flex items-center gap-2">
-                        {label} —{" "}
-                        {isPremium && originalPrice && (
-                          <span className="line-through text-muted-foreground">${originalPrice}</span>
+                        {label}
+                        {showPrices && (
+                          <>
+                            {" — "}
+                            {isPremium && originalPrice && (
+                              <span className="line-through text-muted-foreground">${originalPrice}</span>
+                            )}
+                            <span className={isPremium ? "text-primary font-semibold" : ""}>
+                              Starting at ${price}
+                            </span>
+                          </>
                         )}
-                        <span className={isPremium ? "text-primary font-semibold" : ""}>
-                          Starting at ${price}
-                        </span>
                       </span>
                     </SelectItem>
                   );
