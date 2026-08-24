@@ -9,6 +9,7 @@ export interface VehicleEntry {
   make: string;
   model: string;
   size: string;
+  year: string;
 }
 
 interface VehicleStepProps {
@@ -18,10 +19,12 @@ interface VehicleStepProps {
 }
 
 const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: currentYear - 1989 }, (_, i) => currentYear - i);
   const updateVehicle = (index: number, field: keyof VehicleEntry, value: string) => {
     const updated = [...vehicles];
     if (field === "make") {
-      updated[index] = { make: value, model: "", size: updated[index].size };
+      updated[index] = { make: value, model: "", size: updated[index].size, year: updated[index].year };
     } else {
       updated[index] = { ...updated[index], [field]: value };
     }
@@ -29,7 +32,7 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
   };
 
   const addVehicle = () => {
-    onChange([...vehicles, { make: "", model: "", size: "" }]);
+    onChange([...vehicles, { make: "", model: "", size: "", year: "" }]);
   };
 
   const removeVehicle = (index: number) => {
@@ -57,7 +60,18 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
             </>
           )}
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <Label>Year</Label>
+              <Select value={v.year} onValueChange={(val) => updateVehicle(i, "year", val)}>
+                <SelectTrigger><SelectValue placeholder="Select year" /></SelectTrigger>
+                <SelectContent>
+                  {years.map((yr) => (
+                    <SelectItem key={yr} value={String(yr)}>{yr}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div className="space-y-2">
               <Label>Make</Label>
               <Select value={v.make} onValueChange={(val) => updateVehicle(i, "make", val)}>

@@ -15,6 +15,7 @@ type Booking = {
   service: string;
   booking_date: string;
   booking_time: string;
+  vehicle_year: string;
   vehicle_make: string;
   vehicle_model: string;
   vehicle_size: string;
@@ -175,7 +176,7 @@ const AdminDashboard = () => {
                           <div>{b.customer_name}</div>
                           <div className="text-xs text-muted-foreground">{b.customer_phone}</div>
                         </TableCell>
-                        <TableCell>{b.vehicle_make} {b.vehicle_model}</TableCell>
+                        <TableCell>{b.vehicle_year} {b.vehicle_make} {b.vehicle_model}</TableCell>
                         <TableCell>
                           <Badge className={statusColors[b.status] || ""}>{b.status}</Badge>
                         </TableCell>
