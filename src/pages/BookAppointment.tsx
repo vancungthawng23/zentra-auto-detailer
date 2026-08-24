@@ -33,21 +33,21 @@ const services = [
     name: "Interior Detail",
     time: "1.5 – 2 hrs",
     description: "Full vacuum, deep clean, leather conditioning & more",
-    startingAt: 105,
+    startingAt: 80,
   },
   {
     id: "exterior",
     name: "Exterior Detail",
     time: "1.5 – 2 hrs",
     description: "Hand wash, clay bar, polish, wax/sealant & more",
-    startingAt: 125,
+    startingAt: 80,
   },
   {
     id: "premium",
     name: "Zentra Premium Detail",
     time: "2.5 – 3 hrs",
-    description: "Interior + Exterior combined — save 15%",
-    startingAt: 196,
+    description: "Interior + Exterior combined — save $10",
+    startingAt: 150,
     badge: "Best Value",
   },
 ];
@@ -389,7 +389,7 @@ const BookAppointment = () => {
                       )}
                       {(appliedPromo || service === "premium") && (
                         <div className="flex justify-between py-1 text-sm">
-                          <span className="text-muted-foreground">Subtotal {service === "premium" ? "(15% bundle discount)" : ""}</span>
+                          <span className="text-muted-foreground">Subtotal {service === "premium" ? "(bundle discount)" : ""}</span>
                           <span className={appliedPromo ? "line-through text-muted-foreground" : "font-semibold"}>${basePrice}</span>
                         </div>
                       )}

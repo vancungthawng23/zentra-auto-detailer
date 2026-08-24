@@ -3,26 +3,20 @@ export interface SizePrice {
   price: number;
 }
 
-const INTERIOR_PRICES: Record<string, SizePrice> = {
-  coupe: { label: "Coupe", price: 75 },
-  sedan: { label: "Sedan", price: 75 },
-  suv_truck: { label: "SUV/Truck", price: 85 },
-  "3rd_row": { label: "3rd Row", price: 85 },
+const SIZES: Record<string, SizePrice> = {
+  coupe: { label: "Coupe", price: 80 },
+  sedan: { label: "Sedan", price: 80 },
+  suv_truck: { label: "SUV/Truck", price: 80 },
+  "3rd-row": { label: "3rd Row", price: 80 },
 };
 
-const EXTERIOR_PRICES: Record<string, SizePrice> = {
-  coupe: { label: "Coupe", price: 75 },
-  sedan: { label: "Sedan", price: 75 },
-  suv_truck: { label: "SUV/Truck", price: 85 },
-  "3rd_row": { label: "3rd Row", price: 85 },
-};
+const INTERIOR_PRICES: Record<string, SizePrice> = { ...SIZES };
+const EXTERIOR_PRICES: Record<string, SizePrice> = { ...SIZES };
 
-// Premium = Interior + Exterior – 15%
-const PREMIUM_PRICES: Record<string, SizePrice> = Object.keys(INTERIOR_PRICES).reduce(
+// Premium = Interior + Exterior bundled at a flat $150 (original $160)
+const PREMIUM_PRICES: Record<string, SizePrice> = Object.keys(SIZES).reduce(
   (acc, key) => {
-    const combined = INTERIOR_PRICES[key].price + EXTERIOR_PRICES[key].price;
-    const discounted = Math.round(combined * 0.85);
-    acc[key] = { label: INTERIOR_PRICES[key].label, price: discounted };
+    acc[key] = { label: SIZES[key].label, price: 150 };
     return acc;
   },
   {} as Record<string, SizePrice>,
@@ -43,5 +37,5 @@ export const getOriginalPrice = (size: string): number => {
 };
 
 export const getSizeLabel = (size: string): string => {
-  return INTERIOR_PRICES[size]?.label || size;
+  return SIZES[size]?.label || size;
 };
