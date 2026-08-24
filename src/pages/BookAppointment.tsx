@@ -17,7 +17,7 @@ import VehicleStep, { VehicleEntry } from "@/components/booking/VehicleStep";
 import { SERVICE_PRICES, getVehiclePrice, getSizeLabel, getOriginalPrice } from "@/data/pricingData";
 import { Sparkles } from "lucide-react";
 
-const steps = ["Service", "Date & Time", "Vehicle", "Contact", "Confirm"];
+const steps = ["Vehicle", "Service", "Date & Time", "Contact", "Confirm"];
 
 const VALID_PROMO_CODES: Record<string, number> = {
   "FIRST10": 10,
@@ -101,9 +101,9 @@ const BookAppointment = () => {
   };
 
   const canNext = () => {
-    if (step === 0) return !!service;
-    if (step === 1) return !!date && !!time;
-    if (step === 2) return vehicles.every(v => !!v.year && !!v.make && !!v.model && !!v.size);
+    if (step === 0) return vehicles.every(v => !!v.year && !!v.make && !!v.model && !!v.size);
+    if (step === 1) return !!service;
+    if (step === 2) return !!date && !!time;
     if (step === 3) return !!contact.name && !!contact.email && !!contact.phone && !!contact.address && agreedToTerms;
     return true;
   };
@@ -198,7 +198,7 @@ const BookAppointment = () => {
           <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
             <Card>
               <CardContent className="p-6 md:p-8">
-                {step === 0 && (
+                {step === 1 && (
                   <div className="space-y-4">
                     <h2 className="text-xl font-display font-bold mb-4">Choose a Service</h2>
                     {services.map((s) => (
@@ -223,7 +223,7 @@ const BookAppointment = () => {
                             <p className="text-xs text-muted-foreground mt-1">{s.description}</p>
                           </div>
                           <div className="text-right shrink-0 ml-4">
-                            <span className="text-sm font-bold">From ${s.startingAt}</span>
+                            <span className="text-sm font-bold">${getVehiclePrice(s.id, vehicles[0]?.size) || s.startingAt}{vehicles.length > 1 ? " / vehicle" : ""}</span>
                             <p className="text-[10px] text-muted-foreground">{s.time}</p>
                           </div>
                         </div>
@@ -232,7 +232,7 @@ const BookAppointment = () => {
                   </div>
                 )}
 
-                {step === 1 && (
+                {step === 2 && (
                   <div className="space-y-6">
                     <h2 className="text-xl font-display font-bold">Pick Date & Time</h2>
                     <div>
@@ -262,7 +262,7 @@ const BookAppointment = () => {
                   </div>
                 )}
 
-                {step === 2 && (
+                {step === 0 && (
                   <VehicleStep vehicles={vehicles} onChange={setVehicles} service={service} />
                 )}
 
