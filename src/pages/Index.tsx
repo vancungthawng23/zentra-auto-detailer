@@ -31,7 +31,7 @@ const services = [
   },
   {
     title: "Zentra Premium Detail",
-    description: "Complete interior + exterior package. Paint correction, ceramic coating prep, and more.",
+    description: "Complete interior + exterior package. The ultimate full-vehicle transformation.",
     image: premiumImage,
     time: "1.5 – 3 hrs",
   },

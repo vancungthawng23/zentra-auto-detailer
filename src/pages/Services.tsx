@@ -47,8 +47,6 @@ const packages = [
     highlight: true,
     features: [
       "Everything in Interior + Exterior",
-      "Multi-step paint correction",
-      "Ceramic coating prep",
       "Exhaust tip polishing",
       "Detailed wheel barrel cleaning",
       "Full interior steam clean",
