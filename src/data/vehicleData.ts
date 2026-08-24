@@ -41,3 +41,57 @@ export const vehicleMakesModels: Record<string, string[]> = {
 };
 
 export const vehicleMakes = Object.keys(vehicleMakesModels).sort();
+
+/* ---- Automatic vehicle size detection ---- */
+
+const THIRD_ROW_MODELS = [
+  "Suburban", "Tahoe", "Traverse", "Expedition", "Explorer", "Pilot", "Palisade", "Telluride",
+  "Atlas", "Highlander", "Grand Highlander", "Sequoia", "Yukon", "Acadia", "Escalade", "Navigator",
+  "Aviator", "QX60", "QX80", "MDX", "Odyssey", "Pacifica", "Voyager", "Carnival", "Sienna",
+  "Model X", "R1S", "GLS", "GLB", "X7", "Wagoneer", "Grand Wagoneer", "Ascent", "Enclave",
+  "Land Cruiser", "Durango", "CX-90", "TX", "LX", "GX", "Discovery", "Range Rover", "Defender",
+  "Kodiaq", "9 Passenger", "ProMaster", "Countryman", "XC90", "EQB", "Grand Cherokee L",
+];
+
+const TRUCK_SUV_MODELS = [
+  // Trucks
+  "Silverado", "Sierra", "F-150", "Ranger", "Maverick", "Colorado", "Canyon", "Tacoma", "Tundra",
+  "Titan", "Frontier", "Ridgeline", "Gladiator", "Santa Cruz", "Cybertruck", "R1T", "1500", "2500", "3500",
+  "Hummer EV",
+  // SUVs / crossovers
+  "MDX", "RDX", "Stelvio", "Tonale", "Q3", "Q5", "Q7", "Q8", "e-tron", "X1", "X3", "X5", "iX",
+  "Encore", "Encore GX", "Envision", "Envista", "XT4", "XT5", "XT6", "Lyriq", "Blazer", "Equinox",
+  "Trailblazer", "Trax", "Hornet", "500X", "Bronco", "Bronco Sport", "Edge", "Escape", "Mustang Mach-E",
+  "GV60", "GV70", "GV80", "Terrain", "CR-V", "HR-V", "Passport", "Ioniq 5", "Kona", "Santa Fe",
+  "Tucson", "Venue", "QX50", "QX55", "E-Pace", "F-Pace", "I-Pace", "Cherokee", "Compass",
+  "Renegade", "Wrangler", "EV6", "Niro", "Seltos", "Sorento", "Soul", "Sportage", "Urus",
+  "Discovery Sport", "Range Rover Evoque", "Range Rover Sport", "Range Rover Velar", "NX", "RX", "RZ", "UX",
+  "Corsair", "Nautilus", "Grecale", "Levante", "CX-30", "CX-5", "CX-50", "CX-70", "GLA", "GLC", "GLE",
+  "G-Class", "EQE SUV", "Clubman", "Eclipse Cross", "Outlander", "Outlander Sport", "Ariya", "Kicks",
+  "Murano", "Pathfinder", "Rogue", "Cayenne", "Macan", "Crosstrek", "Forester", "Outback", "Solterra",
+  "Model Y", "bZ4X", "RAV4", "Venza", "4Runner", "Atlas Cross Sport", "ID.4", "Taos", "Tiguan",
+  "C40", "XC40", "XC60", "Cullinan",
+];
+
+const COUPE_MODELS = [
+  "Camaro", "Corvette", "Mustang", "Challenger", "GR86", "BRZ", "MX-5 Miata", "Z", "TT", "Z4",
+  "M3", "M4", "2 Series", "4 Series", "8 Series", "RC", "LC", "F-Type", "911", "718 Boxster",
+  "718 Cayman", "Q60", "GranTurismo", "MC20", "Huracán", "Revuelto", "296 GTB", "F8 Tributo",
+  "Roma", "Portofino", "SF90", "GR Supra", "Convertible", "Cooper", "500", "Spectre", "Wraith",
+  "SL", "CLA", "RS5", "S5", "A5",
+];
+
+const norm = (s: string) => s.trim().toLowerCase();
+
+/**
+ * Infers the pricing size category from the selected make/model.
+ * Returns one of: "3rd-row" | "suv_truck" | "coupe" | "sedan"
+ */
+export const detectVehicleSize = (make: string, model: string): string => {
+  if (!model) return "";
+  const m = norm(model);
+  if (THIRD_ROW_MODELS.some((x) => norm(x) === m)) return "3rd-row";
+  if (TRUCK_SUV_MODELS.some((x) => norm(x) === m)) return "suv_truck";
+  if (COUPE_MODELS.some((x) => norm(x) === m)) return "coupe";
+  return "sedan";
+};
