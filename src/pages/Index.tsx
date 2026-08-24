@@ -57,10 +57,6 @@ const zentraDifference = [
     title: "Glass Protection",
     desc: "Protect your glass for years with our special glass protection treatment. Our product line will make water and debris fall right off, keeping your visibility crystal clear.",
   },
-  {
-    title: "Headlight Restoration",
-    desc: "Restore clarity to foggy, oxidized headlights for improved visibility and a refreshed look. Our restoration process brings back that like-new shine and helps your lights perform their best.",
-  },
 ];
 
 const Index = () => {
