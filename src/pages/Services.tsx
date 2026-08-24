@@ -34,7 +34,6 @@ const packages = [
     image: exteriorImage,
     features: [
       "Hand wash & dry",
-      "Wax/sealant application",
       "Tire & wheel cleaning + dressing",
       "Trim restoration",
       "Window treatment (outside)",
