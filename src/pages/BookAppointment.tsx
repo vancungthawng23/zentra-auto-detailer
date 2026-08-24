@@ -389,7 +389,7 @@ const BookAppointment = () => {
                       )}
                       {(appliedPromo || service === "premium") && (
                         <div className="flex justify-between py-1 text-sm">
-                          <span className="text-muted-foreground">Subtotal {service === "premium" ? "(15% bundle discount)" : ""}</span>
+                          <span className="text-muted-foreground">Subtotal {service === "premium" ? "(bundle discount)" : ""}</span>
                           <span className={appliedPromo ? "line-through text-muted-foreground" : "font-semibold"}>${basePrice}</span>
                         </div>
                       )}
