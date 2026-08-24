@@ -9,6 +9,7 @@ export interface VehicleEntry {
   make: string;
   model: string;
   size: string;
+  year: string;
 }
 
 interface VehicleStepProps {
@@ -21,7 +22,7 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
   const updateVehicle = (index: number, field: keyof VehicleEntry, value: string) => {
     const updated = [...vehicles];
     if (field === "make") {
-      updated[index] = { make: value, model: "", size: updated[index].size };
+      updated[index] = { make: value, model: "", size: updated[index].size, year: updated[index].year };
     } else {
       updated[index] = { ...updated[index], [field]: value };
     }
@@ -29,7 +30,7 @@ const VehicleStep = ({ vehicles, onChange, service }: VehicleStepProps) => {
   };
 
   const addVehicle = () => {
-    onChange([...vehicles, { make: "", model: "", size: "" }]);
+    onChange([...vehicles, { make: "", model: "", size: "", year: "" }]);
   };
 
   const removeVehicle = (index: number) => {
